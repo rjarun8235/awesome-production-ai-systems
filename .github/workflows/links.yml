@@ -43,6 +43,7 @@ jobs:
             echo
             echo "[Full log]($RUN_URL)"
           } > issue.md
+          gh label create broken-link --force --color D93F0B --description "Opened by the weekly link check"
           number=$(gh issue list --label broken-link --state open --json number --jq '.[0].number // empty')
           if [ -n "$number" ]; then
             gh issue edit "$number" --body-file issue.md
