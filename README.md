@@ -121,7 +121,7 @@ Built with AI assistance (Perplexity). Scenarios are composites and estimates ar
 
 ### Author
 
-**Raj Arun** — Head of Tech & AI; author of "[Mastering Large Language Models with Python](https://orangeava.com/products/mastering-large-language-models-with-python)" & NVIDIA Data Flywheel white paper.
+**Raj Arun** — Head of Tech & AI; author of "[Mastering Large Language Models with Python](https://orangeava.com/products/mastering-large-language-models-with-python)" and co-author of "[NVIDIA data flywheel: The new operational model for continuous GenAI improvement](https://fractal.ai/blog/nvidia-data-flywheel-the-new-operational-model-for-continuous-genai-improvement/)".
 
 [LinkedIn](https://www.linkedin.com/in/raj-arun-r/) · [YouTube](https://www.youtube.com/@raj_arun_ai)
 
