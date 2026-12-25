@@ -83,13 +83,16 @@ Swap the folder name to run any other blueprint:
 
 ## Interactive Explorer
 
-The [Pattern Explorer](https://rjarun8235.github.io/awesome-production-ai-systems/) is a static site built from the same Markdown and price file as this repo. It has no backend, no login and no tracking.
+The [Pattern Explorer](https://rjarun8235.github.io/awesome-production-ai-systems/) is a 3D scale model of a production AI system. Run a request through it, break something, then read the fix. It is a static site built from the same Markdown and price file as this repo, with no backend, no login and no tracking.
 
-- **[Patterns](https://rjarun8235.github.io/awesome-production-ai-systems/#/):** search all 12 guides by symptom, such as "retry storm" or "stale index".
+[![A 3D scale model of a production AI system: guardrails, an agent, retrieval, a gateway, tracing and GPUs on one board](site/public/og.png)](https://rjarun8235.github.io/awesome-production-ai-systems/)
+
+- **[Map](https://rjarun8235.github.io/awesome-production-ai-systems/#/):** follow one request through the system, or take down a part of it. Every part opens a guide.
+- **[Guides](https://rjarun8235.github.io/awesome-production-ai-systems/#/patterns):** each of the 12 has its own model that plays the normal run, the failure and the fix. Search by symptom, such as "retry storm" or "stale index".
 - **[Decision Wizard](https://rjarun8235.github.io/awesome-production-ai-systems/#/wizard):** eight questions, one starting architecture, and the reasons for it.
-- **[Calculator](https://rjarun8235.github.io/awesome-production-ai-systems/#/calculator):** token cost and latency for your workload, model by model.
+- **[Calculator](https://rjarun8235.github.io/awesome-production-ai-systems/#/calculator):** token cost and latency for your workload, model by model. You can also watch an answer arrive at the speed it calculates.
 
-Run it locally with Node 20.19 or newer: `cd site`, `npm ci`, `npm run dev`.
+Run it locally with Node 20.19 or newer: `cd site`, `npm ci`, `npm run dev`. The site also works without WebGL, with reduced motion and by keyboard.
 
 ## Launch & Community
 
