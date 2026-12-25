@@ -351,6 +351,23 @@ def adapter(handler) -> OpenAICompatibleProvider:
     return OpenAICompatibleProvider("x", config, client)
 
 
+@pytest.mark.parametrize(
+    ("base_url", "limit"),
+    [
+        ("https://api.openai.com/v1", "max_completion_tokens"),
+        ("https://proxy.example/api.openai.com/v1", "max_tokens"),
+        ("http://localhost:11434/v1", "max_tokens"),
+    ],
+)
+def test_only_openai_gets_the_renamed_token_limit(base_url, limit):
+    config = ProviderConfig(
+        kind="openai", model="m", base_url=base_url, input_per_mtok=1, output_per_mtok=1
+    )
+    provider = OpenAICompatibleProvider("x", config, httpx.AsyncClient())
+    payload = provider._payload(req(), stream=False)
+    assert {"max_tokens", "max_completion_tokens"} & payload.keys() == {limit}
+
+
 def test_adapter_reads_usage_and_streams():
     def handler(request: httpx.Request) -> httpx.Response:
         body = json.loads(request.content)

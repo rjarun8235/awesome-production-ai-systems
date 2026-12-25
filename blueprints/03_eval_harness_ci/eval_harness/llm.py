@@ -94,7 +94,8 @@ class ChatClient:
 
     def _call(self, messages: list[Message], max_tokens: int) -> tuple[str, dict[str, int]]:
         # OpenAI's own API renamed this parameter. Most compatible servers still use the old name.
-        limit = "max_completion_tokens" if "api.openai.com" in self._base_url else "max_tokens"
+        is_openai = httpx.URL(self._base_url).host == "api.openai.com"
+        limit = "max_completion_tokens" if is_openai else "max_tokens"
         try:
             response = httpx.post(
                 f"{self._base_url}/chat/completions",

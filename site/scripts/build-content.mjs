@@ -34,7 +34,6 @@ const must = (value, what) => {
 export const slugify = (text) =>
   text
     .toLowerCase()
-    .replace(/<[^>]+>/g, "")
     .replace(/[^\p{L}\p{N}\s_-]/gu, "")
     .replace(/\s/g, "-");
 
