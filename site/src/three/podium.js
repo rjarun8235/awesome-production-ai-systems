@@ -1,4 +1,4 @@
-// Five pieces on plinths that rise and fall with their score. Used by the decision wizard.
+// Pieces on plinths that rise and fall with their score. Used by the decision wizard.
 import * as THREE from "three";
 import { blendTheme, buildPiece, createMaterials, disposeTree, syncClones } from "./kinds.js";
 

@@ -61,7 +61,7 @@ export function searchPostmortems(postmortems, query) {
 }
 
 export const TOOLS = [
-  { title: "Decision wizard", detail: "Eight questions to pick an architecture", href: "#/wizard", words: "choose architecture rag agent prompt fine-tuning" },
+  { title: "Decision wizard", detail: "Up to ten questions to pick an architecture", href: "#/wizard", words: "choose architecture rag agent prompt fine-tuning workflow rules no ai" },
   { title: "Cost and latency calculator", detail: "Price a workload per 1,000 requests", href: "#/calculator", words: "price budget tokens slow money" },
   { title: "Decision matrix", detail: "The weights behind the wizard", href: "#/decision-matrix", words: "compare options scoring choose" },
   { title: "Postmortems", detail: "Ten incidents, from alert to fix", href: "#/postmortems", words: "incident outage" },

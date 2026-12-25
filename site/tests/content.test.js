@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { buildContent, rewriteLink } from "../scripts/build-content.mjs";
 import { searchPatterns, searchPostmortems } from "../src/lib/search.js";
-import { EXAMPLES, OPTION_DETAILS, score } from "../src/lib/wizard.js";
+import { EXAMPLES, OPTION_DETAILS, PLAIN_CODE, score } from "../src/lib/wizard.js";
 
 const content = buildContent();
 const { patterns, postmortems, layers } = content.index;
@@ -64,8 +64,9 @@ test("search finds patterns by symptom", () => {
 
 test("wizard agrees with the worked examples in the decision matrix", () => {
   const { decision } = content;
-  assert.equal(decision.questions.length, 8);
-  assert.deepEqual(decision.options, Object.keys(OPTION_DETAILS));
+  assert.equal(decision.questions.length, 10);
+  assert.deepEqual([PLAIN_CODE, ...decision.options], Object.keys(OPTION_DETAILS));
+  assert.deepEqual(new Set(EXAMPLES.map((e) => e.expect)).size, EXAMPLES.length, "each example shows a different answer");
   for (const e of EXAMPLES) {
     const answers = decision.questions.map((_, i) => e.yes.includes(i));
     const result = score(decision, answers);
@@ -76,9 +77,10 @@ test("wizard agrees with the worked examples in the decision matrix", () => {
 test("wizard prefers the simpler option on a tie, and every option has its data", () => {
   const { decision } = content;
   assert.equal(score(decision, decision.questions.map(() => false)).best.name, "Prompting");
+  assert.equal(score(decision, decision.questions.map(() => true)).best.name, PLAIN_CODE, "rules win whatever else is true");
   for (const [name, d] of Object.entries(OPTION_DETAILS)) {
     for (const c of d.cost) assert.ok(decision.costs.some((row) => row.approach === c), `${name} cost row`);
     assert.ok(decision.exits.some((row) => row.at === d.exit), `${name} exit row`);
-    assert.ok(patterns.some((p) => p.slug === d.guide), `${name} guide`);
+    assert.ok(name === PLAIN_CODE ? d.guide === null : patterns.some((p) => p.slug === d.guide), `${name} guide`);
   }
 });
