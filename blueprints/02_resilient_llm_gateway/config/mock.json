@@ -1,0 +1,16 @@
+{
+  "providers": {
+    "alpha-fast": {"kind": "mock", "model": "alpha-small", "input_per_mtok": 0.10, "output_per_mtok": 0.50},
+    "alpha-smart": {"kind": "mock", "model": "alpha-large", "input_per_mtok": 2.00, "output_per_mtok": 10.00},
+    "beta-smart": {"kind": "mock", "model": "beta-large", "input_per_mtok": 2.50, "output_per_mtok": 12.00},
+    "local": {"kind": "mock", "model": "llama3.2", "input_per_mtok": 0.0, "output_per_mtok": 0.0}
+  },
+  "routes": {
+    "fast": ["alpha-fast", "local"],
+    "smart": ["alpha-smart", "beta-smart", "local"]
+  },
+  "tenants": {
+    "demo-key": {"name": "demo", "requests_per_minute": 600, "tokens_per_minute": 400000, "monthly_budget_usd": 50},
+    "other-key": {"name": "other", "requests_per_minute": 600, "tokens_per_minute": 400000, "monthly_budget_usd": 50}
+  }
+}

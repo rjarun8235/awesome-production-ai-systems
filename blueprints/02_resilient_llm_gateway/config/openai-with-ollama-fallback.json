@@ -1,0 +1,23 @@
+{
+  "providers": {
+    "openai-fast": {
+      "kind": "openai", "base_url": "https://api.openai.com/v1", "api_key_env": "OPENAI_API_KEY",
+      "model": "gpt-6-luna", "input_per_mtok": 0.10, "cached_input_per_mtok": 0.01, "output_per_mtok": 0.50, "timeout_s": 20
+    },
+    "openai-smart": {
+      "kind": "openai", "base_url": "https://api.openai.com/v1", "api_key_env": "OPENAI_API_KEY",
+      "model": "gpt-6.1-terra", "input_per_mtok": 1.00, "cached_input_per_mtok": 0.05, "output_per_mtok": 5.00, "timeout_s": 45
+    },
+    "ollama": {
+      "kind": "openai", "base_url": "http://localhost:11434/v1",
+      "model": "llama3.2", "input_per_mtok": 0.0, "output_per_mtok": 0.0, "timeout_s": 60
+    }
+  },
+  "routes": {
+    "fast": ["openai-fast", "ollama"],
+    "smart": ["openai-smart", "openai-fast", "ollama"]
+  },
+  "tenants": {
+    "demo-key": {"name": "demo", "requests_per_minute": 60, "tokens_per_minute": 100000, "monthly_budget_usd": 5}
+  }
+}
