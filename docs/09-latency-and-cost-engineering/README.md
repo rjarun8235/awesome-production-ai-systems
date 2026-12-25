@@ -59,28 +59,30 @@ For 350 output tokens at 100 tokens per second, generation takes 3.5 s. Nothing 
 | 6 | Prompt compression | Depends on ratio | Adds a model call | Weeks | Lost constraints |
 | 7 | Self-hosting | Only at high utilization | You own the tail | Months | On-call |
 
-Measured with `python main.py levers` in [blueprint 05](../../blueprints/05_cost_latency_simulator/README.md), each lever applied alone. Batch discount from [OpenAI](https://developers.openai.com/api/docs/pricing) and [Google](https://ai.google.dev/gemini-api/docs/pricing). They do not add up: caching and routing both work on the same input tokens.
+Simulated with `python main.py levers` in [blueprint 05](../../blueprints/05_cost_latency_simulator/README.md), each lever applied alone. Batch discount from [OpenAI](https://developers.openai.com/api/docs/pricing) and [Google](https://ai.google.dev/gemini-api/docs/pricing). They do not add up: caching and routing both work on the same input tokens.
 
 **Prefix caching rules.** Put stable content first (system prompt, tools, examples), then documents, then the user's message. One timestamp at the top disables it. Cached input costs a twentieth of the normal price at OpenAI for the tiers above the smallest. Anthropic charges 1.25 times the input price to write a 5-minute cache and 2 times for one hour ([Anthropic](https://platform.claude.com/docs/en/about-claude/pricing)), so a prefix that is never reused costs more.
+
+**Long prompts change the price of the whole call.** Above 272,000 input tokens, [OpenAI](https://developers.openai.com/api/docs/pricing) charges twice the input price and 1.5 times the output price for the OpenAI models in our [price file](../../blueprints/05_cost_latency_simulator/data/pricing.json). Agents reach that limit late in a run, so compact the history before it does.
 
 ## 3. Production Numbers & Budget Table
 
 | Workload | p50 | p95 | Basis |
 |---|---|---|---|
-| Classification, small model | 0.6 s | 1.5 s | Measured: `python main.py` in blueprint 05, planning inputs |
-| Chat, mid-size model | 3.5 s | 4.8 s | Measured: same command |
-| RAG with reranker | 4.3 s | 5.6 s | Measured: same command |
-| Agent, 8 steps | 25 s | 51 s | Measured: same command |
+| Classification, small model | 0.6 s | 1.5 s | Simulated: `python main.py` in blueprint 05, planning inputs |
+| Chat, mid-size model | 3.5 s | 4.8 s | Simulated: same command |
+| RAG with reranker | 4.3 s | 5.6 s | Simulated: same command |
+| Agent, 8 steps | 25 s | 51 s | Simulated: same command |
 | First token, 10K-token prompt, low or no reasoning effort | 0.75–5.75 s | Not reported | Cited: range of medians across three models, October 2026 ([report on Artificial Analysis data](https://ravoid.com/blog/time-to-first-token/)) |
 
 | Budget item | Value | Basis |
 |---|---|---|
-| Cost per 1K requests | $0.13 classification, $2.78 chat, $7.05 RAG, $24.88 agent | Measured: same command, list prices 25 December 2026 |
-| 40-step agent on a larger model | $512 per 1K runs | Measured: same command |
+| Cost per 1K requests | $0.13 classification, $2.78 chat, $7.05 RAG, $24.88 agent | Simulated: same command, list prices 25 December 2026 |
+| 40-step agent on a larger model | $512 per 1K runs | Simulated: same command |
 | Failure budget | 99% of interactive requests inside the deadline. Shed load rather than miss it for everyone | Planning estimate |
-| First bottleneck | Queueing, long before 100% utilization | Measured: see the table below |
+| First bottleneck | Queueing, long before 100% utilization | Simulated: see the table below |
 
-**What utilization does to p95 wait** (16 slots, measured with `python main.py queue`):
+**What utilization does to p95 wait** (16 slots, simulated with `python main.py queue`):
 
 | Utilization | 45% | 67% | 78% | 89% | 96% |
 |---|---|---|---|---|---|

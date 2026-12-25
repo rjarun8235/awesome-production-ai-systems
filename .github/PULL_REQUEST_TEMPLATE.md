@@ -12,7 +12,7 @@
 
 ## Checklist
 
-- [ ] Every number is labelled as cited (with a link), measured (with a command), derived (with the arithmetic) or a planning estimate (with its assumption)
+- [ ] Every number is labelled as cited (with a link), measured (with a command), simulated (with a command), derived (with the arithmetic) or a planning estimate (with its assumption)
 - [ ] `ruff check .`, `ruff format --check .` and `pytest` pass with no API keys set
 - [ ] `python .github/scripts/check_docs.py` passes
 - [ ] If you changed a diagram, a guide or the site: `npm run validate:mermaid`, `npm test` and `npm run build` pass in `site/`

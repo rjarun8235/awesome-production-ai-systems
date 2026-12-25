@@ -5,25 +5,36 @@ const Z95 = 1.6448536269514722;
 const SEMANTIC_HIT_P50_MS = 25;
 const SEMANTIC_HIT_P95_MS = 60;
 
-function modelCost(w, price) {
-  const base = price.input;
-  const read = price.cached_input;
-  const write = base * price.cache_write_multiplier;
-  const hit = w.prompt_cache_hit_rate;
+/** The price row for one call. A long prompt moves the whole call to the higher prices. */
+export function callPrice(price, inputTokens) {
+  const long = price.long_context;
+  return long && inputTokens > long.above_input_tokens ? { ...price, ...long } : price;
+}
 
+/** Input tokens of the largest call in a request. Context only grows, so it is the last one. */
+export const largestCall = (w) => w.prefix_tokens + w.fresh_tokens + w.growth_tokens * (w.steps - 1);
+
+function modelCost(w, price) {
+  const hit = w.prompt_cache_hit_rate;
   let input = 0; // tokens x (USD per 1M tokens) = millionths of a dollar
+  let output = 0;
   for (let step = 0; step < w.steps; step += 1) {
     const reusable = step === 0 ? w.prefix_tokens : w.prefix_tokens + w.fresh_tokens + w.growth_tokens * (step - 1);
     const fresh = step === 0 ? w.fresh_tokens : w.growth_tokens;
+    // Priced per call: an agent can start at the normal price and cross the limit at step 30.
+    const row = callPrice(price, reusable + fresh);
+    const base = row.input;
+    const write = base * row.cache_write_multiplier;
+    output += w.output_tokens * row.output;
     if (hit === 0) {
       input += (reusable + fresh) * base;
       continue;
     }
     // A miss pays the write premium. New tokens are written only if a later step reads them.
-    input += reusable * (hit * read + (1 - hit) * write);
+    input += reusable * (hit * row.cached_input + (1 - hit) * write);
     input += fresh * (w.steps > 1 ? write : base);
   }
-  return [input / 1e6, (w.steps * w.output_tokens * price.output) / 1e6];
+  return [input / 1e6, output / 1e6];
 }
 
 /** USD per 1,000 user-visible requests. */

@@ -67,8 +67,8 @@ flowchart TD
 |---|---|---|
 | Cost per pull request | About $3.50 | Planning estimate: 360 answers plus 360 judge calls on a mid-size model |
 | Cost per 1K judged requests in production sampling | About $5 | Planning estimate: 1,500 tokens in and 200 out per judgement on a mid-size tier, rounded up for retries |
-| Judge quality, plain prompt | 78% raw agreement, kappa 0.24, catches 18% of bad replies | Measured: `python main.py --calibrate` in [blueprint 03](../../blueprints/03_eval_harness_ci/README.md). The mock describes the harness, not a real model |
-| Judge quality, rubric with evidence | 92%, kappa 0.82, catches 91% | Measured: same command, same caveat |
+| Judge quality, plain prompt | 78% raw agreement, kappa 0.24, catches 18% of bad replies | Measured on a mock judge and 40 replies labelled for this repo: `python main.py --calibrate` in [blueprint 03](../../blueprints/03_eval_harness_ci/README.md). It describes the harness, not a real model |
+| Judge quality, rubric with evidence | 92%, kappa 0.82, catches 91% | Measured on the same mock and labels, same command |
 | Acceptable judge | Kappa ≥ 0.6 and ≥ 80% of bad replies caught, on 100+ human labels | Planning estimate |
 | Failure budget | At most 1 escaped regression per quarter. Every one becomes a case | Planning estimate |
 | First bottleneck | Human labels: about 60 per person-hour for simple rubrics, 15 for expert domains | Planning estimate |

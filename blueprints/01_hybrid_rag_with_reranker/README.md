@@ -36,13 +36,13 @@ Read the columns, not the last one. Keyword search fails on paraphrases and dens
 
 | Variable | Purpose |
 |---|---|
-| `OPENAI_API_KEY`, `OPENAI_BASE_URL`, `OPENAI_MODEL` | Any OpenAI-compatible chat API |
-| `OLLAMA_BASE_URL`, `OLLAMA_MODEL` | Local fallback, used when no key is set and Ollama is running |
+| `LLM_MODE` | `mock` (default), `openai`, `ollama`, or `auto` to use a key if set, then Ollama, then the mock |
+| `OPENAI_API_KEY`, `OPENAI_BASE_URL`, `OPENAI_MODEL` | Any OpenAI-compatible chat API, with `LLM_MODE=openai` |
+| `OLLAMA_BASE_URL`, `OLLAMA_MODEL` | A local server, with `LLM_MODE=ollama` |
 | `EMBED_BASE_URL`, `EMBED_MODEL`, `EMBED_API_KEY` | Any OpenAI-compatible `/embeddings` endpoint |
 | `RERANK_URL`, `RERANK_MODEL`, `RERANK_API_KEY`, `RERANK_MIN_SCORE` | Any endpoint with the common `/rerank` request shape |
-| `LLM_MODE` | `auto`, `openai`, `ollama` or `mock` |
 
-`RERANK_MIN_SCORE` decides when the system refuses to answer. Score scales differ between rerankers, so recalibrate it with `--eval` when you change models.
+A key alone never starts a paid call. `RERANK_MIN_SCORE` decides when the system refuses to answer. Score scales differ between rerankers, so recalibrate it with `--eval` when you change models.
 
 ## Production behaviours to copy
 

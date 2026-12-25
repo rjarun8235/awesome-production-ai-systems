@@ -26,7 +26,9 @@ SECTIONS = [
     "Further Reading",
 ]
 FAILURE_HEADER = ["Failure Mode", "Symptom", "Root Cause", "Concrete Fix"]
-BASIS_LABELS = ("Cited", "Measured", "Planning estimate", "Derived")
+BASIS_LABELS = ("Cited", "Measured", "Simulated", "Planning estimate", "Derived")
+# Blueprint 05 calculates. Nothing it prints was measured.
+SIMULATOR = re.compile(r"simulator|main\.py (levers|queue|gpu)|blueprint 05")
 POSTMORTEM_FIELDS = [
     "Type",
     "Impact",
@@ -165,6 +167,8 @@ def check_pattern(path: Path, text: str) -> list[str]:
         for row in table[1:]:
             if not row[-1].startswith(BASIS_LABELS):
                 errors.append(f"section 3: basis of '{row[0]}' must start with {BASIS_LABELS}")
+            elif row[-1].startswith("Measured") and SIMULATOR.search(row[-1]):
+                errors.append(f"section 3: basis of '{row[0]}' is Simulated, not Measured")
     for word in ("per 1K", "Failure budget", "First bottleneck"):
         if word.lower() not in numbers.lower():
             errors.append(f"section 3 does not mention '{word}'")

@@ -3,7 +3,7 @@ import FeelTheWait from "../components/FeelTheWait.jsx";
 import index from "../generated/index.json";
 import pricing from "../generated/pricing.json";
 import workloads from "../generated/workloads.json";
-import { costPer1k, levers, simulateLatency } from "../lib/costModel.js";
+import { costPer1k, largestCall, levers, simulateLatency } from "../lib/costModel.js";
 import { duration, percent, tokens, usd } from "../lib/format.js";
 
 const MODELS = Object.entries(pricing.models);
@@ -65,6 +65,9 @@ export default function Calculator() {
   const { cost, latency } = result;
   const perMonth = (cost.total_usd * monthly) / 1000;
   const canCascade = !SMALL.includes(w.model);
+  const biggest = largestCall(input);
+  const isLong = (m) => biggest > (m.long_context?.above_input_tokens ?? Infinity);
+  const longModels = [...new Set([input.model, input.cascade_model])].filter((name) => name && isLong(pricing.models[name]));
 
   return (
     <>
@@ -115,6 +118,14 @@ export default function Calculator() {
               {tokens(cost.input_tokens_per_request)} tokens in and {tokens(cost.output_tokens_per_request)} out per request. First visible token: {duration(latency.first_token_p50_ms)} p50, {duration(latency.first_token_p95_ms)} p95.
               {w.steps > 1 && ` Slow runs are assumed to take ${w.steps_p95} calls.`}
             </p>
+            {longModels.map((name) => {
+              const { long_context: long, input: normalIn, output: normalOut } = pricing.models[name];
+              return (
+                <p key={name} className="mt-3 max-w-2xl border-l-2 border-warn pl-3 text-sm">
+                  <strong className="font-semibold">Long-context price.</strong> {name} charges more once a call sends over {tokens(long.above_input_tokens)} tokens, and your largest call sends {tokens(biggest)}. That call costs {usd(long.input)} in and {usd(long.output)} out per 1M tokens instead of {usd(normalIn)} and {usd(normalOut)}.
+                </p>
+              );
+            })}
           </section>
 
           <FeelTheWait latency={latency} agent={w.steps > 1} />
@@ -142,6 +153,7 @@ export default function Calculator() {
                   <td className="whitespace-nowrap">
                     <a href={m.source} target="_blank" rel="noopener noreferrer" className="underline decoration-line underline-offset-4 hover:decoration-accent">{m.name}</a>
                     {m.cache_write_note && <span className="text-mute"> *</span>}
+                    {isLong(m) && <span className="text-warn"> long-context</span>}
                   </td>
                   <td className="num text-right">{usd(m.usd)}</td>
                   <td className="num text-right">{usd((m.usd * monthly) / 1000)}</td>
@@ -155,7 +167,7 @@ export default function Calculator() {
           <section className="text-sm text-mute">
             <h2 className="text-xl font-bold text-ink">What is real and what is assumed</h2>
             <p className="mt-2">
-              Prices are provider list prices from {pricing.snapshot_date}, linked in the table. Speed per model size and tool latency are planning estimates, not benchmarks of the named models. p50 and p95 come from a seeded simulation of those estimates. The{" "}
+              Prices are provider list prices from {pricing.snapshot_date}, linked in the table. Speed per model size and tool latency are planning estimates, not benchmarks of the named models. First-token time does not grow with prompt length here, so very long prompts will be slower than shown. p50 and p95 come from a seeded simulation of those estimates. The{" "}
               <a className="link" href={`${index.repo}/tree/main/blueprints/05_cost_latency_simulator`} target="_blank" rel="noopener noreferrer">Python version</a> gives the same results and is tested against this page.
             </p>
           </section>

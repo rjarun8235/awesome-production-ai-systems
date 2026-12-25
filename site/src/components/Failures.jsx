@@ -34,7 +34,8 @@ export default function Failures({ failures, postmortems, watchable, onWatch }) 
       </ul>
       {postmortems.length > 0 && (
         <div className="mt-6">
-          <h3 className="font-semibold">How it looked in an incident</h3>
+          <h3 className="font-semibold">How it could look: composite scenarios</h3>
+          <p className="mt-1 text-sm text-mute">Built from common failure mechanisms. Companies and figures are illustrative.</p>
           <ul className="mt-2 space-y-1">
             {postmortems.map((pm) => (
               <li key={pm.id}>

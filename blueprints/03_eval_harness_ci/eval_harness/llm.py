@@ -3,10 +3,12 @@
 This file is intentionally identical in blueprints 01, 03 and 04 (CI enforces it) so that each
 blueprint can be copied out of the repo on its own.
 
-    LLM_MODE=auto    use OPENAI_API_KEY if set, else a running Ollama, else the mock (default)
-    LLM_MODE=openai  OPENAI_API_KEY, OPENAI_BASE_URL, OPENAI_MODEL
+    LLM_MODE=mock    no network, deterministic (default)
     LLM_MODE=ollama  OLLAMA_BASE_URL, OLLAMA_MODEL
-    LLM_MODE=mock    no network, deterministic
+    LLM_MODE=openai  OPENAI_API_KEY, OPENAI_BASE_URL, OPENAI_MODEL
+    LLM_MODE=auto    use OPENAI_API_KEY if set, else a running Ollama, else the mock
+
+An API key alone never starts a paid call. You have to ask for it with LLM_MODE.
 """
 
 from __future__ import annotations
@@ -52,7 +54,7 @@ class ChatClient:
         self._mock_fn = mock_fn
         self._timeout = timeout_s
         ollama_url = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434").rstrip("/")
-        mode = (mode or os.getenv("LLM_MODE", "auto")).lower()
+        mode = (mode or os.getenv("LLM_MODE") or "mock").lower()
         if mode == "auto":
             if os.getenv("OPENAI_API_KEY"):
                 mode = "openai"
@@ -71,7 +73,7 @@ class ChatClient:
         elif mode == "mock":
             self.model = "mock"
         else:
-            raise ValueError(f"Unknown LLM_MODE '{mode}'. Use auto, openai, ollama or mock.")
+            raise ValueError(f"Unknown LLM_MODE '{mode}'. Use mock, ollama, openai or auto.")
 
     def complete(self, messages: list[Message], *, max_tokens: int = 512) -> ChatResult:
         started = time.perf_counter()

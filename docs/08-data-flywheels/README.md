@@ -60,8 +60,8 @@ flowchart TD
 
 | Metric | p50 | p95 | Basis |
 |---|---|---|---|
-| Classification on a small model | 0.6 s | 1.5 s | Measured with the [simulator](../../blueprints/05_cost_latency_simulator/README.md), planning inputs |
-| Same request on a mid-size chat preset | 3.5 s | 4.8 s | Measured: same simulator, longer output |
+| Classification on a small model | 0.6 s | 1.5 s | Simulated with the [simulator](../../blueprints/05_cost_latency_simulator/README.md), planning inputs |
+| Same request on a mid-size chat preset | 3.5 s | 4.8 s | Simulated: same simulator, longer output |
 | Loop time, trace to promoted model | 2 weeks | 6 weeks | Planning estimate: labelling and canary dominate, training takes hours |
 | Human review of one example | 60 s | 4 min | Planning estimate |
 

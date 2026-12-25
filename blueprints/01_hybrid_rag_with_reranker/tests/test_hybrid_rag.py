@@ -174,3 +174,16 @@ def test_ablation_shows_why_you_need_both_retrievers():
     assert top1["hybrid+rerank"]["all"] >= top1["hybrid"]["all"]
     assert recall_ablation(pipeline, golden, k=3)["hybrid"]["all"] >= 0.9
     assert abstention(pipeline, golden)["correct_abstention"] == 1.0
+
+
+def test_an_api_key_alone_never_starts_a_paid_call(monkeypatch):
+    monkeypatch.setenv("OPENAI_API_KEY", "sk-test")
+    monkeypatch.setenv("OLLAMA_BASE_URL", "http://localhost:1")
+    for value in (None, ""):  # unset, or set to nothing in a CI file
+        if value is None:
+            monkeypatch.delenv("LLM_MODE", raising=False)
+        else:
+            monkeypatch.setenv("LLM_MODE", value)
+        assert ChatClient(lambda _: "x").mode == "mock"
+    monkeypatch.setenv("LLM_MODE", "auto")
+    assert ChatClient(lambda _: "x").mode == "openai"

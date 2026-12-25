@@ -8,6 +8,7 @@ import { blendTheme, buildPiece, createMaterials, disposeTree, syncClones } from
 const FOV = 24;
 const PLINTH = 2.1;
 const MAX_PACKETS = 27;
+const SIDES = [0, 0.2, -0.2, 0.4, -0.4]; // how far a label may slide, in label widths
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const ease = (p) => (p < 0.5 ? 4 * p ** 3 : 1 - (-2 * p + 2) ** 3 / 2);
 const approach = (from, to, rate, dt) => from + (to - from) * (1 - Math.exp(-rate * dt));
@@ -241,7 +242,7 @@ export class Stage {
   }
 
   setLabel(id, el) {
-    if (el) this.labels.set(id, { el, w: el.offsetWidth, h: el.offsetHeight, shown: true });
+    if (el) this.labels.set(id, { el, w: el.offsetWidth, h: el.offsetHeight, shown: true, side: 0, dx: 0 });
     else this.labels.delete(id);
     this.wake();
   }
@@ -532,7 +533,7 @@ export class Stage {
     this.stepAnimation(dt);
     this.poseNodes(dt);
     const still = this.moveCamera(dt);
-    this.placeLabels();
+    this.placeLabels(dt);
     this.renderer.render(this.scene, this.camera);
     // With reduced motion nothing idles, so stop drawing once the camera has settled.
     if (this.visible && !document.hidden && !(this.reduced && still && !this.anim)) this.raf = requestAnimationFrame(this.frame);
@@ -582,23 +583,25 @@ export class Stage {
     }
   }
 
-  /** Put each label above its piece. When two would overlap, the less important one steps aside. */
-  placeLabels() {
+  /**
+   * Put each label above its piece. It slides sideways if it would cover a neighbour. When two
+   * labels still overlap, the less important one steps aside.
+   */
+  placeLabels(dt) {
     const v = new THREE.Vector3();
+    const top = new THREE.Vector3();
     const list = [];
     const bodies = [];
     for (const [id, l] of this.labels) {
       const n = this.nodes.get(id);
       if (!n) continue;
-      if (this.small) {
-        // On a phone a label may not cover another piece. Tap a piece to see its name.
-        v.set(n.at[0], n.height * 0.55, n.at[1]);
-        const r = (0.62 / (v.distanceTo(this.camera.position) * Math.tan(THREE.MathUtils.degToRad(this.camera.fov) / 2))) * (this.size.h / 2);
-        v.project(this.camera);
-        const bx = ((v.x + 1) / 2) * this.size.w;
-        const by = ((1 - v.y) / 2) * this.size.h;
-        bodies.push({ id, box: [bx - r, by - r, bx + r, by + r] });
-      }
+      v.set(n.at[0], 0.18, n.at[1]);
+      const r = (0.62 / (v.distanceTo(this.camera.position) * Math.tan(THREE.MathUtils.degToRad(this.camera.fov) / 2))) * (this.size.h / 2);
+      v.project(this.camera);
+      top.set(n.at[0], n.height, n.at[1]).project(this.camera);
+      const bx = ((v.x + 1) / 2) * this.size.w;
+      const gap = 6;
+      bodies.push({ id, box: [bx - r - gap, ((1 - top.y) / 2) * this.size.h - gap, bx + r + gap, ((1 - v.y) / 2) * this.size.h] });
       v.copy(n.top);
       v.y += n.lift;
       v.project(this.camera);
@@ -610,12 +613,26 @@ export class Stage {
     list.sort((a, b) => b.rank - a.rank || a.depth - b.depth);
     const taken = [];
     for (const { id, l, x, y, rank, depth } of list) {
-      const box = [x - l.w / 2 - 2, y - l.h - 1, x + l.w / 2 + 2, y + 1];
-      const hits = (t) => t[0] < box[2] && t[2] > box[0] && t[1] < box[3] && t[3] > box[1];
-      const shown = !taken.some(hits) && (rank >= 4 || !bodies.some((b) => b.id !== id && hits(b.box)));
+      const others = bodies.filter((b) => b.id !== id);
+      const at = (side) => {
+        const cx = clamp(x + side * l.w, l.w / 2 + 4, Math.max(l.w / 2 + 4, this.size.w - l.w / 2 - 4));
+        const box = [cx - l.w / 2 - 2, y - l.h - 1, cx + l.w / 2 + 2, y + 1];
+        const cover = (t) => Math.max(0, Math.min(t[2], box[2]) - Math.max(t[0], box[0])) * Math.max(0, Math.min(t[3], box[3]) - Math.max(t[1], box[1]));
+        const labels = taken.reduce((sum, t) => sum + cover(t), 0);
+        const pieces = others.reduce((sum, b) => sum + cover(b.box), 0);
+        // A small bonus for the current side stops labels from flickering between two places.
+        return { side, box, labels, pieces, cost: labels * 4 + pieces + Math.abs(side) * 120 - (side === l.side ? 30 : 0) };
+      };
+      const spot = SIDES.map(at).reduce((a, b) => (b.cost < a.cost ? b : a));
+      const { box } = spot;
+      l.side = spot.side;
+      const dx = (box[0] + box[2]) / 2 - x;
+      l.dx = this.reduced ? dx : approach(l.dx, dx, 10, dt);
+      // On a phone a label may not cover another piece. Tap a piece to see its name.
+      const shown = spot.labels === 0 && (rank >= 4 || !this.small || spot.pieces === 0);
       if (shown) taken.push(box);
       if (shown !== l.shown) { l.shown = shown; l.el.dataset.hidden = shown ? "" : "true"; }
-      l.el.style.transform = `translate(${(x - l.w / 2).toFixed(1)}px, ${(y - l.h).toFixed(1)}px)`;
+      l.el.style.transform = `translate(${(x + l.dx - l.w / 2).toFixed(1)}px, ${(y - l.h).toFixed(1)}px)`;
       l.el.style.zIndex = String(rank >= 4 ? 2000 : 1000 - Math.round(depth * 900));
     }
   }
