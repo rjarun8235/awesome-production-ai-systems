@@ -1,6 +1,6 @@
 # Pattern Explorer
 
-The static site behind [the hosted explorer](https://rjarun8235.github.io/awesome-production-ai-systems/). Vite, React, Tailwind and three.js, no backend.
+The static site behind [the hosted explorer](https://rjarun8235.github.io/production-ai-primer/). Vite, React, Tailwind and three.js, no backend.
 
 ```bash
 npm ci

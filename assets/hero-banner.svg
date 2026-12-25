@@ -19,7 +19,7 @@
     <marker id="w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warn)"/></marker>
   </defs>
   <rect x="1" y="1" width="1278" height="366" rx="14" class="bg"/>
-  <text x="56" y="92" font-size="19" font-weight="500" text-anchor="start" class="mono acc">awesome-production-ai-systems</text>
+  <text x="56" y="92" font-size="19" font-weight="500" text-anchor="start" class="mono acc">production-ai-primer</text>
   <text x="56" y="154" font-size="46" font-weight="700" text-anchor="start" class="">The System Design Primer</text>
   <text x="56" y="206" font-size="46" font-weight="700" text-anchor="start" class="">for Production AI</text>
   <text x="56" y="258" font-size="46" font-weight="700" text-anchor="start" class="">&amp; Agentic Systems</text>

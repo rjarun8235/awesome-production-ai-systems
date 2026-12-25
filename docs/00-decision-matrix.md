@@ -1,6 +1,6 @@
 # 00. Decision Matrix: Prompting vs RAG vs Fine-Tuning vs Multi-Agent
 
-Most teams pick the architecture first and discover the problem later. This page works the other way: answer up to ten questions, get a starting point (it may be no AI at all), and know which measurement would justify moving up. The [Pattern Explorer](https://rjarun8235.github.io/awesome-production-ai-systems/#/wizard) asks the same questions interactively.
+Most teams pick the architecture first and discover the problem later. This page works the other way: answer up to ten questions, get a starting point (it may be no AI at all), and know which measurement would justify moving up. The [Pattern Explorer](https://rjarun8235.github.io/production-ai-primer/#/wizard) asks the same questions interactively.
 
 ## The 60-second version
 
