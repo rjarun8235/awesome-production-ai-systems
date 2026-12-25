@@ -73,8 +73,11 @@
   .node-label[data-hidden="true"]:not(:focus-visible) { opacity: 0; pointer-events: none; }
   .stage[data-ready="false"] .node-label { opacity: 0; }
 
-  .flat-map { @apply flex overflow-auto p-3; }
-  .flat-node { @apply absolute flex min-h-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded border border-line bg-panel px-1 py-1 text-center text-xs font-medium leading-tight text-mute; }
+  /* The drawing takes the largest size that fits both ways, so nothing ends up behind a scrollbar. */
+  .flat-map { @apply flex p-3; container-type: size; }
+  .flat-board { @apply relative m-auto shrink-0; width: min(100cqw, 100cqh * var(--ratio)); aspect-ratio: var(--ratio); }
+  .flat-node { @apply absolute flex min-h-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded border border-line bg-panel px-1 py-1 text-center text-xs font-medium leading-tight text-mute; min-width: min-content; }
+  @container (max-width: 24rem) { .flat-node { @apply px-0.5 text-[0.6875rem]; } }
   .flat-node[data-tone="active"] { @apply border-accent bg-accent text-bg; }
   .flat-node[data-tone="bad"], .flat-node[data-tone="down"] { @apply border-warn bg-warn text-bg; }
 
