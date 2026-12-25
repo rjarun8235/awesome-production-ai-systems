@@ -109,12 +109,6 @@ Run it locally with Node 20.19 or newer: `cd site`, `npm ci`, `npm run dev`. The
 
 **Have a question, or a design you want challenged?** Start a [discussion](../../discussions). Report anything exploitable through the [private form](SECURITY.md).
 
-<p align="center">
-  <a href="https://star-history.com/#rjarun8235/production-ai-primer&Date">
-    <img alt="Star history chart for this repository" src="https://api.star-history.com/svg?repos=rjarun8235/production-ai-primer&type=Date" width="640">
-  </a>
-</p>
-
 ### How this was made
 
 Built with AI assistance (Perplexity). Scenarios are composites and estimates are labelled. Corrections are welcome.
