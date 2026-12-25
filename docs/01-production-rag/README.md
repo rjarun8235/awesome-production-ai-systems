@@ -74,14 +74,14 @@ Four decisions carry most of the weight:
 | Hybrid search, up to 10M chunks | 30 ms | 120 ms | Planning estimate: warm index, filters on indexed fields |
 | Rerank 20–50 chunks | 200 ms | 600 ms | Planning estimate. Cited reference points: 447 ms average for [Cohere Rerank 4 Fast](https://agentset.ai/rerankers/cohere-rerank-4-fast), 614 ms for [Pro](https://agentset.ai/rerankers/cohere-rerank-4-pro) |
 | Time to first token | 800 ms | 2.0 s | Planning estimate: mid-size model, 4K tokens in |
-| Full answer, 350 tokens | 4.3 s | 5.6 s | Measured with the [simulator](../../blueprints/05_cost_latency_simulator/README.md) from the inputs above |
+| Full answer, 350 tokens | 4.3 s | 5.6 s | Simulated with the [simulator](../../blueprints/05_cost_latency_simulator/README.md) from the inputs above |
 
 | Budget item | Value | Basis |
 |---|---|---|
-| Cost per 1K requests | $7.05, of which $2.50 is reranking | Measured: `python main.py levers --preset rag`, list prices |
+| Cost per 1K requests | $7.05, of which $2.50 is reranking | Simulated: `python main.py levers --preset rag`, list prices |
 | Reranking priced per token instead of per search | About $0.30 per 1K instead of $2.50 | Derived: 6K tokens per call at $0.05 per 1M tokens on Cohere's own API, against $2.00–2.50 per 1K searches at resellers ([price comparison](https://broadrouter.com/reranker-api-pricing/cohere/)) |
-| With 30% semantic cache hits | $4.94 (−30%) | Measured: same command |
-| Without prompt caching | $8.31 (+18%) | Measured: same command |
+| With 30% semantic cache hits | $4.94 (−30%) | Simulated: same command |
+| Without prompt caching | $8.31 (+18%) | Simulated: same command |
 | Failure budget | 99.5% of questions answered or correctly refused, which is 3.6 hours of failure per month | Planning estimate |
 | Quality budget | Recall@10 ≥ 90%, unsupported claims ≤ 2%, false refusals ≤ 5% | Planning estimate: set yours from user impact |
 | Freshness budget | Source change visible in under 15 minutes, deletion in under 5 | Planning estimate |

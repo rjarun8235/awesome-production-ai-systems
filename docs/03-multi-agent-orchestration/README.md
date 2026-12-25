@@ -58,7 +58,7 @@ Three decisions the diagram encodes:
 | Metric | p50 | p95 | Basis |
 |---|---|---|---|
 | Supervisor planning step | 5 s | 12 s | Planning estimate: larger model, 500 tokens out |
-| One worker, 8 steps | 25 s | 51 s | Measured with the [simulator](../../blueprints/05_cost_latency_simulator/README.md) |
+| One worker, 8 steps | 25 s | 51 s | Simulated with the [simulator](../../blueprints/05_cost_latency_simulator/README.md) |
 | Fan-out of 3 workers | 35 s | 65 s | Planning estimate: the maximum of three draws, not the average |
 | End to end, one round | 55 s | 100 s | Planning estimate: plan, fan-out, verify, write |
 

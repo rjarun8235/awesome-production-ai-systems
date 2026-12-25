@@ -63,7 +63,7 @@ flowchart TD
 
 | Metric | p50 | p95 | Basis |
 |---|---|---|---|
-| Gateway overhead, cache miss | 0.08 ms | 0.13 ms | Measured: `python main.py bench` in [blueprint 02](../../blueprints/02_resilient_llm_gateway/README.md), in process, no network |
+| Gateway overhead, cache miss | 0.08 ms | 0.13 ms | Measured on mock providers: `python main.py bench` in [blueprint 02](../../blueprints/02_resilient_llm_gateway/README.md), in process, no network |
 | Gateway overhead in production | 5 ms | 20 ms | Planning estimate: one network hop, Redis for shared state, TLS |
 | Exact cache hit | 3 ms | 10 ms | Planning estimate: Redis in the same zone |
 | Semantic cache lookup | 25 ms | 80 ms | Planning estimate: embedding call plus vector search |
@@ -72,9 +72,9 @@ flowchart TD
 
 | Budget item | Value | Basis |
 |---|---|---|
-| Chat, no optimization beyond prompt caching | $2.78 per 1K | Measured with the [simulator](../../blueprints/05_cost_latency_simulator/README.md) |
-| Chat, 30% semantic hits | $1.95 per 1K (−30%) | Measured: `python main.py levers --preset chat` |
-| Chat, small model first, 25% escalate | $0.98 per 1K (−65%) | Measured: same command. Assumes the escalation signal is right |
+| Chat, no optimization beyond prompt caching | $2.78 per 1K | Simulated with the [simulator](../../blueprints/05_cost_latency_simulator/README.md) |
+| Chat, 30% semantic hits | $1.95 per 1K (−30%) | Simulated: `python main.py levers --preset chat` |
+| Chat, small model first, 25% escalate | $0.98 per 1K (−65%) | Simulated: same command. Assumes the escalation signal is right |
 | Failure budget | 99.95% availability for the gateway, which is 21.9 minutes per month | Planning estimate |
 | Combined provider availability | Two independent providers at 99.5% give 99.9975% on paper | Planning estimate: shared clouds and shared bugs make the real figure lower |
 | First bottleneck | Long-lived streaming connections, not CPU. 1,000 requests/s at 5 s each is 5,000 open sockets | Derived: Little's law |
