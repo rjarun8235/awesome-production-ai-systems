@@ -9,8 +9,8 @@ import { toMs } from "../src/lib/flow.js";
 const SITE = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const ROOT = resolve(SITE, "..");
 const OUT = join(SITE, "src", "generated");
-export const REPO = "https://github.com/rjarun8235/awesome-production-ai-systems";
-const PAGES = "https://rjarun8235.github.io/awesome-production-ai-systems/";
+export const REPO = "https://github.com/rjarun8235/production-ai-primer";
+const PAGES = "https://rjarun8235.github.io/production-ai-primer/";
 
 // Same layers, same order as assets/production-ai-stack-map.svg.
 const LAYERS = [

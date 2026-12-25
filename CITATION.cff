@@ -1,10 +1,10 @@
 cff-version: 1.2.0
 message: If this repository helped your work, please cite it.
 type: software
-title: "Awesome Production AI Systems: The System Design Primer for Production AI & Agentic Systems"
+title: "Production AI Primer: System Design for Production AI & Agentic Systems"
 authors:
   - family-names: Arun
     given-names: Raj
-repository-code: https://github.com/rjarun8235/awesome-production-ai-systems
-url: https://rjarun8235.github.io/awesome-production-ai-systems/
+repository-code: https://github.com/rjarun8235/production-ai-primer
+url: https://rjarun8235.github.io/production-ai-primer/
 license: MIT

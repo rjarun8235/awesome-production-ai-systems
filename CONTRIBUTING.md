@@ -30,8 +30,8 @@ Questions and war stories go in [Discussions](../../discussions). Vulnerabilitie
 ## Local setup
 
 ```bash
-git clone https://github.com/rjarun8235/awesome-production-ai-systems.git
-cd awesome-production-ai-systems
+git clone https://github.com/rjarun8235/production-ai-primer.git
+cd production-ai-primer
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install ruff pytest -r blueprints/01_hybrid_rag_with_reranker/requirements.txt \
   -r blueprints/02_resilient_llm_gateway/requirements.txt \
@@ -138,6 +138,6 @@ What runs on every PR:
 | Pattern Explorer | Site tests pass and the site builds |
 | New dependencies | Nothing you add has a known high-severity vulnerability |
 
-After a merge, the [explorer](https://rjarun8235.github.io/awesome-production-ai-systems/) updates by itself.
+After a merge, the [explorer](https://rjarun8235.github.io/production-ai-primer/) updates by itself.
 
 By contributing you agree that your work is released under the [MIT License](LICENSE), and that you will follow the [Code of Conduct](CODE_OF_CONDUCT.md).

@@ -1,13 +1,13 @@
 <p align="center">
-  <img src="assets/hero-banner.svg" alt="Awesome Production AI Systems: the system design primer for production AI and agentic systems" width="100%">
+  <img src="assets/hero-banner.svg" alt="Production AI Primer: system design for production AI and agentic systems" width="100%">
 </p>
 
 <p align="center">
-  <a href="https://github.com/rjarun8235/awesome-production-ai-systems/actions/workflows/ci.yml"><img alt="CI status" src="https://github.com/rjarun8235/awesome-production-ai-systems/actions/workflows/ci.yml/badge.svg?branch=main"></a>
+  <a href="https://github.com/rjarun8235/production-ai-primer/actions/workflows/ci.yml"><img alt="CI status" src="https://github.com/rjarun8235/production-ai-primer/actions/workflows/ci.yml/badge.svg?branch=main"></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-0F766E"></a>
   <a href="CONTRIBUTING.md"><img alt="PRs welcome" src="https://img.shields.io/badge/PRs-welcome-0F766E"></a>
   <img alt="Python 3.11 or newer" src="https://img.shields.io/badge/python-3.11%2B-0F766E">
-  <a href="https://rjarun8235.github.io/awesome-production-ai-systems/"><img alt="Interactive Explorer on GitHub Pages" src="https://img.shields.io/badge/GitHub%20Pages-Interactive%20Explorer-A8480B"></a>
+  <a href="https://rjarun8235.github.io/production-ai-primer/"><img alt="Interactive Explorer on GitHub Pages" src="https://img.shields.io/badge/GitHub%20Pages-Interactive%20Explorer-A8480B"></a>
 </p>
 
 **The System Design Primer for Production AI & Agentic Systems** — visual architectures, real cost/latency budgets, failure-mode playbooks, and runnable Python blueprints.
@@ -15,12 +15,12 @@
 By some estimates, more than 80 percent of AI projects fail ([RAND](https://www.rand.org/pubs/research_reports/RRA2680-1.html)), and the demo is rarely the hard part: it has one user, a warm cache, friendly input and nobody trying to break it. Production adds stale indexes, retry storms, prompt injection, silent quality drift and a bill, so every guide here starts from what breaks and works back to the design that survives it.
 
 <p align="center">
-  <a href="https://rjarun8235.github.io/awesome-production-ai-systems/"><img src="assets/production-ai-stack-map.svg" alt="Production AI stack in seven layers: experience, safety and policy, gateway and routing, orchestration, knowledge and retrieval, models and inference, data and learning, with observability across all of them" width="100%"></a>
+  <a href="https://rjarun8235.github.io/production-ai-primer/"><img src="assets/production-ai-stack-map.svg" alt="Production AI stack in seven layers: experience, safety and policy, gateway and routing, orchestration, knowledge and retrieval, models and inference, data and learning, with observability across all of them" width="100%"></a>
 </p>
 
 <p align="center">
   <a href="docs/00-decision-matrix.md"><b>Which architecture do I need?</b></a> ·
-  <a href="https://rjarun8235.github.io/awesome-production-ai-systems/#/calculator"><b>What will it cost?</b></a> ·
+  <a href="https://rjarun8235.github.io/production-ai-primer/#/calculator"><b>What will it cost?</b></a> ·
   <a href="docs/12-postmortems-and-antipatterns/postmortems.md"><b>What will page me?</b></a>
 </p>
 
@@ -54,7 +54,7 @@ Each number is labelled in its guide as *Cited* (public source linked), *Measure
 You need Python 3.11 or newer. No API key, no GPU, no Docker. If `pip` refuses to install outside a virtual environment, run `python3 -m venv .venv && source .venv/bin/activate` first.
 
 ```bash
-git clone https://github.com/rjarun8235/awesome-production-ai-systems.git && cd awesome-production-ai-systems
+git clone https://github.com/rjarun8235/production-ai-primer.git && cd production-ai-primer
 pip install -r blueprints/04_tool_agent_with_guardrails/requirements.txt
 python blueprints/04_tool_agent_with_guardrails/main.py
 ```
@@ -84,14 +84,14 @@ Swap the folder name to run any other blueprint:
 
 ## Interactive Explorer
 
-The [Pattern Explorer](https://rjarun8235.github.io/awesome-production-ai-systems/) is a 3D scale model of a production AI system. Run a request through it, break something, then read the fix. It is a static site built from the same Markdown and price file as this repo, with no backend, no login and no tracking.
+The [Pattern Explorer](https://rjarun8235.github.io/production-ai-primer/) is a 3D scale model of a production AI system. Run a request through it, break something, then read the fix. It is a static site built from the same Markdown and price file as this repo, with no backend, no login and no tracking.
 
-[![A 3D scale model of a production AI system: guardrails, an agent, retrieval, a gateway, tracing and GPUs on one board](site/public/og.png)](https://rjarun8235.github.io/awesome-production-ai-systems/)
+[![A 3D scale model of a production AI system: guardrails, an agent, retrieval, a gateway, tracing and GPUs on one board](site/public/og.png)](https://rjarun8235.github.io/production-ai-primer/)
 
-- **[Map](https://rjarun8235.github.io/awesome-production-ai-systems/#/):** follow one request through the system, or take down a part of it. Every part opens a guide.
-- **[Guides](https://rjarun8235.github.io/awesome-production-ai-systems/#/patterns):** each of the 12 has its own model that plays the normal run, the failure and the fix. Search by symptom, such as "retry storm" or "stale index".
-- **[Decision Wizard](https://rjarun8235.github.io/awesome-production-ai-systems/#/wizard):** eight questions, one starting architecture, and the reasons for it.
-- **[Calculator](https://rjarun8235.github.io/awesome-production-ai-systems/#/calculator):** token cost and latency for your workload, model by model. You can also watch an answer arrive at the speed it calculates.
+- **[Map](https://rjarun8235.github.io/production-ai-primer/#/):** follow one request through the system, or take down a part of it. Every part opens a guide.
+- **[Guides](https://rjarun8235.github.io/production-ai-primer/#/patterns):** each of the 12 has its own model that plays the normal run, the failure and the fix. Search by symptom, such as "retry storm" or "stale index".
+- **[Decision Wizard](https://rjarun8235.github.io/production-ai-primer/#/wizard):** eight questions, one starting architecture, and the reasons for it.
+- **[Calculator](https://rjarun8235.github.io/production-ai-primer/#/calculator):** token cost and latency for your workload, model by model. You can also watch an answer arrive at the speed it calculates.
 
 Run it locally with Node 20.19 or newer: `cd site`, `npm ci`, `npm run dev`. The site also works without WebGL, with reduced motion and by keyboard.
 
@@ -104,8 +104,8 @@ Run it locally with Node 20.19 or newer: `cd site`, `npm ci`, `npm run dev`. The
 **Have a question, or a design you want challenged?** Start a [discussion](../../discussions). Report anything exploitable through the [private form](SECURITY.md).
 
 <p align="center">
-  <a href="https://star-history.com/#rjarun8235/awesome-production-ai-systems&Date">
-    <img alt="Star history chart for this repository" src="https://api.star-history.com/svg?repos=rjarun8235/awesome-production-ai-systems&type=Date" width="640">
+  <a href="https://star-history.com/#rjarun8235/production-ai-primer&Date">
+    <img alt="Star history chart for this repository" src="https://api.star-history.com/svg?repos=rjarun8235/production-ai-primer&type=Date" width="640">
   </a>
 </p>
 

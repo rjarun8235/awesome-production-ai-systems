@@ -2,7 +2,7 @@
 
 ## Report a vulnerability
 
-Use the [private report form](https://github.com/rjarun8235/awesome-production-ai-systems/security/advisories/new). Please do not open a public issue for something that can be exploited. Say what an attacker can do, and include the steps or a script that shows it.
+Use the [private report form](https://github.com/rjarun8235/production-ai-primer/security/advisories/new). Please do not open a public issue for something that can be exploited. Say what an attacker can do, and include the steps or a script that shows it.
 
 This project has one maintainer, so there is no guaranteed response time. Only the latest version on `main` is supported.
 

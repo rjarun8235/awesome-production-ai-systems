@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
   - name: Ask a question or share how you run it
-    url: https://github.com/rjarun8235/awesome-production-ai-systems/discussions
+    url: https://github.com/rjarun8235/production-ai-primer/discussions
     about: For design questions, trade-offs and experience from production.
   - name: Report a vulnerability in private
-    url: https://github.com/rjarun8235/awesome-production-ai-systems/security/advisories/new
+    url: https://github.com/rjarun8235/production-ai-primer/security/advisories/new
     about: For anything that can be exploited. Please do not open a public issue.
