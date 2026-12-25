@@ -96,7 +96,8 @@ function useCurrentSection(sections) {
   return current;
 }
 
-const jump = (id) => document.getElementById(id)?.scrollIntoView({ block: "start" });
+// Instant on purpose: WebKit stops a smooth scroll when the page height changes, and the model changes it as it plays.
+const jump = (id) => document.getElementById(id)?.scrollIntoView({ block: "start", behavior: "instant" });
 
 function Guide({ doc, dark, heading }) {
   const i = index.patterns.findIndex((p) => p.slug === doc.slug);
