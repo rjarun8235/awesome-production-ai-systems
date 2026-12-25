@@ -1,0 +1,290 @@
+{
+  "classification": {
+    "workload": {
+      "model": "gpt-6-luna",
+      "prefix_tokens": 900,
+      "fresh_tokens": 250,
+      "output_tokens": 20,
+      "steps": 1,
+      "steps_p95": 1,
+      "growth_tokens": 0,
+      "prompt_cache_hit_rate": 0.0,
+      "semantic_cache_hit_rate": 0.0,
+      "retry_rate": 0.01,
+      "rerank": false,
+      "pre_p50_ms": 5,
+      "pre_p95_ms": 15,
+      "tool_p50_ms": 0,
+      "tool_p95_ms": 0,
+      "cascade_model": null,
+      "escalation_rate": 0.0
+    },
+    "cost": {
+      "input_usd": 0.11615,
+      "output_usd": 0.010100000000000001,
+      "rerank_usd": 0.0,
+      "total_usd": 0.12625,
+      "input_tokens_per_request": 1150.0,
+      "output_tokens_per_request": 20.0
+    },
+    "latency": {
+      "p50_ms": 638.3683253024649,
+      "p95_ms": 1429.9929135874866,
+      "p99_ms": 1885.8835755222083,
+      "first_token_p50_ms": 505.03499196913157,
+      "first_token_p95_ms": 1296.6595802541533
+    }
+  },
+  "chat": {
+    "workload": {
+      "model": "gpt-6.1-terra",
+      "prefix_tokens": 1500,
+      "fresh_tokens": 1000,
+      "output_tokens": 300,
+      "steps": 1,
+      "steps_p95": 1,
+      "growth_tokens": 0,
+      "prompt_cache_hit_rate": 0.9,
+      "semantic_cache_hit_rate": 0.0,
+      "retry_rate": 0.01,
+      "rerank": false,
+      "pre_p50_ms": 10,
+      "pre_p95_ms": 30,
+      "tool_p50_ms": 0,
+      "tool_p95_ms": 0,
+      "cascade_model": null,
+      "escalation_rate": 0.0
+    },
+    "cost": {
+      "input_usd": 1.26755,
+      "output_usd": 1.5150000000000001,
+      "rerank_usd": 0.0,
+      "total_usd": 2.78255,
+      "input_tokens_per_request": 2500.0,
+      "output_tokens_per_request": 300.0
+    },
+    "latency": {
+      "p50_ms": 3540.386903730053,
+      "p95_ms": 4837.024373223398,
+      "p99_ms": 6690.600319466923,
+      "first_token_p50_ms": 813.1141764573258,
+      "first_token_p95_ms": 2109.75164595067
+    }
+  },
+  "rag": {
+    "workload": {
+      "model": "gpt-6.1-terra",
+      "prefix_tokens": 1500,
+      "fresh_tokens": 2500,
+      "output_tokens": 350,
+      "steps": 1,
+      "steps_p95": 1,
+      "growth_tokens": 0,
+      "prompt_cache_hit_rate": 0.9,
+      "semantic_cache_hit_rate": 0.0,
+      "retry_rate": 0.01,
+      "rerank": true,
+      "pre_p50_ms": 250,
+      "pre_p95_ms": 700,
+      "tool_p50_ms": 0,
+      "tool_p95_ms": 0,
+      "cascade_model": null,
+      "escalation_rate": 0.0
+    },
+    "cost": {
+      "input_usd": 2.78255,
+      "output_usd": 1.7675,
+      "rerank_usd": 2.5,
+      "total_usd": 7.050050000000001,
+      "input_tokens_per_request": 4000.0,
+      "output_tokens_per_request": 350.0
+    },
+    "latency": {
+      "p50_ms": 4300.090181920893,
+      "p95_ms": 5602.766389594203,
+      "p99_ms": 7744.261852450627,
+      "first_token_p50_ms": 1118.2720001027114,
+      "first_token_p95_ms": 2420.9482077760217
+    }
+  },
+  "agent": {
+    "workload": {
+      "model": "gpt-6.1-terra",
+      "prefix_tokens": 3000,
+      "fresh_tokens": 500,
+      "output_tokens": 200,
+      "steps": 8,
+      "steps_p95": 16,
+      "growth_tokens": 900,
+      "prompt_cache_hit_rate": 0.9,
+      "semantic_cache_hit_rate": 0.0,
+      "retry_rate": 0.02,
+      "rerank": false,
+      "pre_p50_ms": 10,
+      "pre_p95_ms": 30,
+      "tool_p50_ms": 250,
+      "tool_p95_ms": 1200,
+      "cascade_model": null,
+      "escalation_rate": 0.0
+    },
+    "cost": {
+      "input_usd": 16.71576,
+      "output_usd": 8.16,
+      "rerank_usd": 0.0,
+      "total_usd": 24.87576,
+      "input_tokens_per_request": 53200.0,
+      "output_tokens_per_request": 1600.0
+    },
+    "latency": {
+      "p50_ms": 24833.99024745923,
+      "p95_ms": 49182.93297266224,
+      "p99_ms": 64024.59185736244,
+      "first_token_p50_ms": 23015.808429277415,
+      "first_token_p95_ms": 47364.75115448042
+    }
+  },
+  "long_agent": {
+    "workload": {
+      "model": "gpt-6.2-sol",
+      "prefix_tokens": 6000,
+      "fresh_tokens": 1500,
+      "output_tokens": 300,
+      "steps": 40,
+      "steps_p95": 90,
+      "growth_tokens": 1200,
+      "prompt_cache_hit_rate": 0.95,
+      "semantic_cache_hit_rate": 0.0,
+      "retry_rate": 0.02,
+      "rerank": false,
+      "pre_p50_ms": 10,
+      "pre_p95_ms": 30,
+      "tool_p50_ms": 400,
+      "tool_p95_ms": 2500,
+      "cascade_model": null,
+      "escalation_rate": 0.0
+    },
+    "cost": {
+      "input_usd": 389.6848800000001,
+      "output_usd": 122.39999999999999,
+      "rerank_usd": 0.0,
+      "total_usd": 512.0848800000001,
+      "input_tokens_per_request": 1236000.0,
+      "output_tokens_per_request": 12000.0
+    },
+    "latency": {
+      "p50_ms": 213141.0899741588,
+      "p95_ms": 502281.4545724975,
+      "p99_ms": 782964.7905049007,
+      "first_token_p50_ms": 210141.0899741588,
+      "first_token_p95_ms": 499281.4545724975
+    }
+  },
+  "rag_semantic_cache": {
+    "workload": {
+      "model": "gpt-6.1-terra",
+      "prefix_tokens": 1500,
+      "fresh_tokens": 2500,
+      "output_tokens": 350,
+      "steps": 1,
+      "steps_p95": 1,
+      "growth_tokens": 0,
+      "prompt_cache_hit_rate": 0.9,
+      "semantic_cache_hit_rate": 0.3,
+      "retry_rate": 0.01,
+      "rerank": true,
+      "pre_p50_ms": 250,
+      "pre_p95_ms": 700,
+      "tool_p50_ms": 0,
+      "tool_p95_ms": 0,
+      "cascade_model": null,
+      "escalation_rate": 0.0
+    },
+    "cost": {
+      "input_usd": 1.947785,
+      "output_usd": 1.23725,
+      "rerank_usd": 1.75,
+      "total_usd": 4.935035,
+      "input_tokens_per_request": 2800.0,
+      "output_tokens_per_request": 244.99999999999997
+    },
+    "latency": {
+      "p50_ms": 4006.548935493997,
+      "p95_ms": 5436.080043806962,
+      "p99_ms": 6861.351091084066,
+      "first_token_p50_ms": 824.7307536758152,
+      "first_token_p95_ms": 2254.2618619887808
+    }
+  },
+  "agent_no_prompt_cache": {
+    "workload": {
+      "model": "gpt-6.1-terra",
+      "prefix_tokens": 3000,
+      "fresh_tokens": 500,
+      "output_tokens": 200,
+      "steps": 8,
+      "steps_p95": 16,
+      "growth_tokens": 900,
+      "prompt_cache_hit_rate": 0.0,
+      "semantic_cache_hit_rate": 0.0,
+      "retry_rate": 0.02,
+      "rerank": false,
+      "pre_p50_ms": 10,
+      "pre_p95_ms": 30,
+      "tool_p50_ms": 250,
+      "tool_p95_ms": 1200,
+      "cascade_model": null,
+      "escalation_rate": 0.0
+    },
+    "cost": {
+      "input_usd": 54.263999999999996,
+      "output_usd": 8.16,
+      "rerank_usd": 0.0,
+      "total_usd": 62.42399999999999,
+      "input_tokens_per_request": 53200.0,
+      "output_tokens_per_request": 1600.0
+    },
+    "latency": {
+      "p50_ms": 24833.99024745923,
+      "p95_ms": 49182.93297266224,
+      "p99_ms": 64024.59185736244,
+      "first_token_p50_ms": 23015.808429277415,
+      "first_token_p95_ms": 47364.75115448042
+    }
+  },
+  "chat_cascade": {
+    "workload": {
+      "model": "gpt-6.2-sol",
+      "prefix_tokens": 1500,
+      "fresh_tokens": 1000,
+      "output_tokens": 300,
+      "steps": 1,
+      "steps_p95": 1,
+      "growth_tokens": 0,
+      "prompt_cache_hit_rate": 0.9,
+      "semantic_cache_hit_rate": 0.0,
+      "retry_rate": 0.01,
+      "rerank": false,
+      "pre_p50_ms": 10,
+      "pre_p95_ms": 30,
+      "tool_p50_ms": 0,
+      "tool_p95_ms": 0,
+      "cascade_model": "gpt-6-luna",
+      "escalation_rate": 0.25
+    },
+    "cost": {
+      "input_usd": 0.7673475,
+      "output_usd": 0.909,
+      "rerank_usd": 0.0,
+      "total_usd": 1.6763474999999999,
+      "input_tokens_per_request": 3125.0,
+      "output_tokens_per_request": 375.0
+    },
+    "latency": {
+      "p50_ms": 2631.699939330336,
+      "p95_ms": 7857.018249720185,
+      "p99_ms": 10029.887787990561,
+      "first_token_p50_ms": 631.699939330336,
+      "first_token_p95_ms": 4857.018249720185
+    }
+  }
+}

@@ -1,0 +1,2 @@
+# The simulator itself uses only the standard library.
+pytest>=8.0

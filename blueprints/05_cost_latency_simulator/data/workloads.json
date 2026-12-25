@@ -1,0 +1,127 @@
+{
+  "note": "Token shapes and latency figures are planning estimates. Replace them with medians and p95s from your own traces.",
+  "latency_by_tier": {
+    "small": {
+      "ttft_p50_ms": 500,
+      "ttft_p95_ms": 1300,
+      "tokens_per_second": 150
+    },
+    "mid": {
+      "ttft_p50_ms": 800,
+      "ttft_p95_ms": 2000,
+      "tokens_per_second": 110
+    },
+    "large": {
+      "ttft_p50_ms": 1200,
+      "ttft_p95_ms": 3000,
+      "tokens_per_second": 100
+    },
+    "frontier": {
+      "ttft_p50_ms": 2000,
+      "ttft_p95_ms": 6000,
+      "tokens_per_second": 60
+    }
+  },
+  "presets": {
+    "classification": {
+      "label": "Classification or routing call",
+      "model": "gpt-6-luna",
+      "prefix_tokens": 900,
+      "fresh_tokens": 250,
+      "output_tokens": 20,
+      "steps": 1,
+      "steps_p95": 1,
+      "growth_tokens": 0,
+      "prompt_cache_hit_rate": 0.0,
+      "semantic_cache_hit_rate": 0.0,
+      "retry_rate": 0.01,
+      "rerank": false,
+      "pre_p50_ms": 5,
+      "pre_p95_ms": 15,
+      "tool_p50_ms": 0,
+      "tool_p95_ms": 0,
+      "cascade_model": null,
+      "escalation_rate": 0.0
+    },
+    "chat": {
+      "label": "Chat turn with history",
+      "model": "gpt-6.1-terra",
+      "prefix_tokens": 1500,
+      "fresh_tokens": 1000,
+      "output_tokens": 300,
+      "steps": 1,
+      "steps_p95": 1,
+      "growth_tokens": 0,
+      "prompt_cache_hit_rate": 0.9,
+      "semantic_cache_hit_rate": 0.0,
+      "retry_rate": 0.01,
+      "rerank": false,
+      "pre_p50_ms": 10,
+      "pre_p95_ms": 30,
+      "tool_p50_ms": 0,
+      "tool_p95_ms": 0,
+      "cascade_model": null,
+      "escalation_rate": 0.0
+    },
+    "rag": {
+      "label": "RAG answer with reranker",
+      "model": "gpt-6.1-terra",
+      "prefix_tokens": 1500,
+      "fresh_tokens": 2500,
+      "output_tokens": 350,
+      "steps": 1,
+      "steps_p95": 1,
+      "growth_tokens": 0,
+      "prompt_cache_hit_rate": 0.9,
+      "semantic_cache_hit_rate": 0.0,
+      "retry_rate": 0.01,
+      "rerank": true,
+      "pre_p50_ms": 250,
+      "pre_p95_ms": 700,
+      "tool_p50_ms": 0,
+      "tool_p95_ms": 0,
+      "cascade_model": null,
+      "escalation_rate": 0.0
+    },
+    "agent": {
+      "label": "Tool agent, 8 steps",
+      "model": "gpt-6.1-terra",
+      "prefix_tokens": 3000,
+      "fresh_tokens": 500,
+      "output_tokens": 200,
+      "steps": 8,
+      "steps_p95": 16,
+      "growth_tokens": 900,
+      "prompt_cache_hit_rate": 0.9,
+      "semantic_cache_hit_rate": 0.0,
+      "retry_rate": 0.02,
+      "rerank": false,
+      "pre_p50_ms": 10,
+      "pre_p95_ms": 30,
+      "tool_p50_ms": 250,
+      "tool_p95_ms": 1200,
+      "cascade_model": null,
+      "escalation_rate": 0.0
+    },
+    "long_agent": {
+      "label": "Long-running agent, 40 steps",
+      "model": "gpt-6.2-sol",
+      "prefix_tokens": 6000,
+      "fresh_tokens": 1500,
+      "output_tokens": 300,
+      "steps": 40,
+      "steps_p95": 90,
+      "growth_tokens": 1200,
+      "prompt_cache_hit_rate": 0.95,
+      "semantic_cache_hit_rate": 0.0,
+      "retry_rate": 0.02,
+      "rerank": false,
+      "pre_p50_ms": 10,
+      "pre_p95_ms": 30,
+      "tool_p50_ms": 400,
+      "tool_p95_ms": 2500,
+      "cascade_model": null,
+      "escalation_rate": 0.0
+    }
+  }
+}
