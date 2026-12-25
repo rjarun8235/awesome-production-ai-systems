@@ -59,3 +59,28 @@ export function searchPostmortems(postmortems, query) {
     .slice(0, 4)
     .map((r) => r.pm);
 }
+
+export const TOOLS = [
+  { title: "Decision wizard", detail: "Eight questions to pick an architecture", href: "#/wizard", words: "choose architecture rag agent prompt fine-tuning" },
+  { title: "Cost and latency calculator", detail: "Price a workload per 1,000 requests", href: "#/calculator", words: "price budget tokens slow money" },
+  { title: "Decision matrix", detail: "The weights behind the wizard", href: "#/decision-matrix", words: "compare options scoring choose" },
+  { title: "Postmortems", detail: "Ten incidents, from alert to fix", href: "#/postmortems", words: "incident outage" },
+];
+
+/** Everything a visitor can open, best match first within each group. */
+export function searchAll({ patterns, postmortems }, query) {
+  const tokens = tokenize(query);
+  const guide = (p) => ({ group: "Guides", id: p.number, number: p.number, title: p.title, detail: p.problem, href: `#/patterns/${p.slug}` });
+  if (tokens.length === 0) return [...patterns.map(guide), ...TOOLS.map((t) => ({ group: "Tools", id: t.href, ...t }))];
+  const failures = patterns
+    .flatMap((p) => p.failures.map((f) => ({ p, f, score: scoreFields(tokens, [[f.mode, 10], [f.symptom, 6], [f.text, 1]]) })))
+    .filter((r) => r.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 5);
+  return [
+    ...searchPatterns(patterns, query, "").slice(0, 5).map((r) => guide(r.pattern)),
+    ...failures.map(({ p, f }) => ({ group: "Failure modes", id: `${p.number}-${f.id}`, number: p.number, title: f.mode, detail: f.symptom, href: `#/patterns/${p.slug}/${f.id}` })),
+    ...searchPostmortems(postmortems, query).slice(0, 3).map((pm) => ({ group: "Postmortems", id: pm.id, title: pm.title, detail: pm.impact, href: `#/postmortems/${pm.anchor}` })),
+    ...TOOLS.filter((t) => scoreFields(tokens, [[t.title, 3], [t.detail, 2], [t.words, 1]])).map((t) => ({ group: "Tools", id: t.href, ...t })),
+  ];
+}

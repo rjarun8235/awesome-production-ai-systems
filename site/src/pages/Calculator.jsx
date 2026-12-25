@@ -1,4 +1,5 @@
 import { useDeferredValue, useMemo, useState } from "react";
+import FeelTheWait from "../components/FeelTheWait.jsx";
 import index from "../generated/index.json";
 import pricing from "../generated/pricing.json";
 import workloads from "../generated/workloads.json";
@@ -67,13 +68,13 @@ export default function Calculator() {
 
   return (
     <>
-      <h1 className="text-xl font-semibold">What will it cost, and how slow will it be?</h1>
-      <p className="mt-2 max-w-2xl text-mute">
+      <h1 className="h-page">What will it cost, and how slow will it be?</h1>
+      <p className="mt-3 max-w-2xl text-mute">
         Start from a workload, then replace the token counts with the medians from your own traces. Token counts matter more than anything else on this page.
       </p>
 
       <div className="mt-6 grid items-start gap-8 lg:grid-cols-[21rem_minmax(0,1fr)]">
-        <form onSubmit={(e) => e.preventDefault()} className="space-y-5 rounded-md border border-line bg-panel p-5" aria-label="Workload">
+        <form onSubmit={(e) => e.preventDefault()} className="space-y-5 rounded-lg border border-line bg-panel p-5" aria-label="Workload">
           <Select label="Workload" value={preset} onChange={choosePreset}>
             {Object.entries(workloads.presets).map(([name, p]) => <option key={name} value={name}>{p.label}</option>)}
           </Select>
@@ -103,7 +104,7 @@ export default function Calculator() {
 
         <div className={`min-w-0 space-y-10 transition-opacity ${input === w ? "" : "opacity-70"}`}>
           <section aria-label="Result">
-            <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-md border border-line bg-line xl:grid-cols-4">
+            <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-line bg-line xl:grid-cols-4">
               <Figure label="Per 1K requests" value={usd(cost.total_usd)} />
               <Figure label="Per month" value={usd(perMonth)} />
               <Figure label="Full answer, p50" value={duration(latency.p50_ms)} />
@@ -116,8 +117,10 @@ export default function Calculator() {
             </p>
           </section>
 
+          <FeelTheWait latency={latency} agent={w.steps > 1} />
+
           <section>
-            <h2 className="text-base font-semibold">Which lever to pull first</h2>
+            <h2 className="text-xl font-bold">Which lever to pull first</h2>
             <p className="mt-1 text-sm text-mute">Each row changes one thing. Run your eval before you keep it.</p>
             <DataTable label="Levers" head={["Change", "Per 1K", "Difference"]}>
               {result.levers.map((l) => (
@@ -131,7 +134,7 @@ export default function Calculator() {
           </section>
 
           <section>
-            <h2 className="text-base font-semibold">The same workload on other models</h2>
+            <h2 className="text-xl font-bold">The same workload on other models</h2>
             <p className="mt-1 text-sm text-mute">Assumes equal token counts and one model for every call. Tokenizers and reasoning lengths differ, so measure before you switch.</p>
             <DataTable label="Models" head={["Model", "Per 1K", "Per month", "p95"]}>
               {result.models.map((m) => (
@@ -150,10 +153,10 @@ export default function Calculator() {
           </section>
 
           <section className="text-sm text-mute">
-            <h2 className="text-base font-semibold text-ink">What is real and what is assumed</h2>
+            <h2 className="text-xl font-bold text-ink">What is real and what is assumed</h2>
             <p className="mt-2">
               Prices are provider list prices from {pricing.snapshot_date}, linked in the table. Speed per model size and tool latency are planning estimates, not benchmarks of the named models. p50 and p95 come from a seeded simulation of those estimates. The{" "}
-              <a className="text-accent underline underline-offset-2" href={`${index.repo}/tree/main/blueprints/05_cost_latency_simulator`} target="_blank" rel="noopener noreferrer">Python version</a> gives the same results and is tested against this page.
+              <a className="link" href={`${index.repo}/tree/main/blueprints/05_cost_latency_simulator`} target="_blank" rel="noopener noreferrer">Python version</a> gives the same results and is tested against this page.
             </p>
           </section>
         </div>
@@ -166,7 +169,7 @@ function Figure({ label, value }) {
   return (
     <div className="bg-panel p-4">
       <dt className="label">{label}</dt>
-      <dd className="num mt-1 text-xl font-semibold">{value}</dd>
+      <dd className="mt-1 font-display text-2xl font-bold">{value}</dd>
     </div>
   );
 }
@@ -174,7 +177,7 @@ function Figure({ label, value }) {
 function Breakdown({ cost }) {
   const parts = [
     { name: "Input", value: cost.input_usd, color: "bg-accent" },
-    { name: "Output", value: cost.output_usd, color: "bg-warn" },
+    { name: "Output", value: cost.output_usd, color: "bg-gold" },
     { name: "Reranking", value: cost.rerank_usd, color: "bg-mute" },
   ].filter((p) => p.value > 0);
   return (

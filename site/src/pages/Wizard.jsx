@@ -1,78 +1,148 @@
-import { ArrowRight, RotateCcw } from "lucide-react";
-import { useMemo, useState } from "react";
+import { ArrowLeft, ArrowRight, RotateCcw } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import decision from "../generated/decision.json";
 import index from "../generated/index.json";
+import { hasWebGL, useReducedMotion } from "../lib/env.js";
 import { guideHref } from "../lib/route.js";
 import { EXAMPLES, OPTION_DETAILS, score } from "../lib/wizard.js";
 
 const blank = () => decision.questions.map(() => null);
 const signed = (n) => (n > 0 ? `+${n}` : n < 0 ? `−${Math.abs(n)}` : "0");
+const KINDS = ["model", "shelf", "wheel", "agent", "team"]; // in the order of decision.options
 
-export default function Wizard() {
+export default function Wizard({ dark }) {
   const [answers, setAnswers] = useState(blank);
+  const [at, setAt] = useState(0); // equal to the number of questions when the result is shown
   const result = useMemo(() => score(decision, answers), [answers]);
-  const answer = (i, value) => setAnswers(answers.map((a, j) => (i === j ? value : a)));
+  const total = answers.length;
+  const finished = at >= total;
+
+  const answer = (value) => {
+    const next = answers.map((a, j) => (at === j ? value : a));
+    setAnswers(next);
+    const open = [...next.keys()].filter((i) => next[i] === null);
+    setAt(open.find((i) => i > at) ?? open[0] ?? total);
+  };
+  const example = (e) => { setAnswers(decision.questions.map((_, i) => e.yes.includes(i))); setAt(total); };
+  const restart = () => { setAnswers(blank()); setAt(0); };
 
   return (
     <>
-      <h1 className="text-xl font-semibold">Which architecture should you start with?</h1>
-      <p className="mt-2 max-w-2xl text-mute">
-        Eight questions, scored in your browser. The weights come from the <a href="#/decision-matrix" className="text-accent underline underline-offset-2">decision matrix</a>, so you can argue with them.
+      <h1 className="h-page">Which architecture should you start with?</h1>
+      <p className="mt-3 max-w-2xl text-mute">
+        Eight questions, scored in your browser. The weights come from the <a href="#/decision-matrix" className="link">decision matrix</a>, so you can argue with them.
       </p>
-      <div className="mt-4 flex flex-wrap items-center gap-x-4 text-sm">
+      <div className="mt-3 flex flex-wrap items-center gap-x-4 text-sm">
         <span className="text-mute">Fill in an example</span>
-        {EXAMPLES.map((e) => (
-          <button key={e.name} type="button" onClick={() => setAnswers(decision.questions.map((_, i) => e.yes.includes(i)))} className="min-h-11 text-left text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent">
-            {e.name}
-          </button>
-        ))}
+        {EXAMPLES.map((e) => <button key={e.name} type="button" onClick={() => example(e)} className="link min-h-11 text-left">{e.name}</button>)}
       </div>
 
-      <div className="mt-6 grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_24rem]">
-        <div>
-          <ol className="divide-y divide-line rounded-md border border-line bg-panel">
-            {decision.questions.map((q, i) => (
-              <li key={q.text}>
-                <fieldset className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-3">
-                  <legend className="sr-only">{q.text}</legend>
-                  <p aria-hidden="true" className="min-w-0 flex-1 basis-60">{q.text}</p>
-                  <div className="flex shrink-0">
-                    {[["Yes", true], ["No", false]].map(([label, value]) => {
-                      const checked = answers[i] === value;
-                      return (
-                        <label key={label} className={`flex h-11 w-16 cursor-pointer items-center justify-center border text-sm first:rounded-l last:-ml-px last:rounded-r has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent ${checked ? "z-10 border-accent bg-soft font-medium text-ink" : "border-line text-mute hover:text-ink"}`}>
-                          <input type="radio" name={`q${i}`} checked={checked} onChange={() => answer(i, value)} className="sr-only" />
-                          {label}
-                        </label>
-                      );
-                    })}
-                  </div>
-                </fieldset>
-              </li>
-            ))}
-          </ol>
-          <div className="mt-2 flex items-center justify-between text-sm text-mute">
-            <p role="status">{result.answered} of {answers.length} answered</p>
-            <button type="button" onClick={() => setAnswers(blank())} disabled={result.answered === 0} className="inline-flex min-h-11 items-center gap-2 hover:text-ink disabled:opacity-50">
+      <div className="mt-6 grid items-start gap-x-10 gap-y-8 lg:grid-cols-2">
+        <div className="lg:sticky lg:top-20"><Scores result={result} dark={dark} /></div>
+        <div className="max-lg:order-first">
+          <Progress answers={answers} at={at} setAt={setAt} />
+          {finished ? <Result result={result} total={total} /> : <Question key={at} number={at} answers={answers} answer={answer} back={() => setAt(at - 1)} />}
+          <div className="mt-3 flex items-center justify-between text-sm text-mute">
+            <p role="status">{result.answered} of {total} answered</p>
+            <button type="button" onClick={restart} disabled={result.answered === 0} className="inline-flex min-h-11 items-center gap-2 hover:text-ink disabled:opacity-50">
               <RotateCcw size={14} aria-hidden="true" /> Start again
             </button>
           </div>
         </div>
-        <Result result={result} total={answers.length} />
       </div>
     </>
   );
 }
 
+function Progress({ answers, at, setAt }) {
+  return (
+    <ol className="flex" aria-label="Questions">
+      {answers.map((a, i) => (
+        <li key={i} className="flex-1">
+          <button type="button" onClick={() => setAt(i)} aria-current={i === at ? "step" : undefined} aria-label={`Question ${i + 1}: ${a === null ? "not answered" : a ? "yes" : "no"}`} className="segment" data-state={a === null ? "todo" : "done"}>
+            <span className={`track ${i === at ? "outline outline-2 outline-offset-2 outline-accent" : ""}`}><span className="fill" /></span>
+          </button>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+function Question({ number, answers, answer, back }) {
+  const heading = useRef(null);
+  const mounted = useRef(answers.some((a) => a !== null));
+  // Each answer brings a new question, so the keyboard and the screen reader go with it.
+  useEffect(() => { if (mounted.current) heading.current.focus({ preventScroll: true }); }, []);
+  const { text, points } = decision.questions[number];
+  const moves = decision.options.map((name, i) => [name, points[i]]).filter(([, p]) => p !== 0);
+  return (
+    <div className="mt-2 rounded-lg border border-line bg-panel p-5 sm:p-7">
+      <p className="label">Question {number + 1} of {answers.length}</p>
+      <h2 ref={heading} tabIndex={-1} className="mt-2 min-h-[5.5rem] text-xl font-bold leading-snug outline-none sm:min-h-[6.5rem] sm:text-2xl sm:leading-snug">{text}</h2>
+      <div className="mt-4 grid grid-cols-2 gap-3">
+        {[["Yes", true], ["No", false]].map(([label, value]) => (
+          <button key={label} type="button" aria-pressed={answers[number] === value} onClick={() => answer(value)} className={`btn min-h-14 text-base ${answers[number] === value ? "!border-accent !bg-soft" : ""}`}>{label}</button>
+        ))}
+      </div>
+      <p className="mt-4 text-sm text-mute">Not sure? Answer no. The simpler design wins until something proves otherwise.</p>
+      <details className="mt-2 text-sm">
+        <summary className="inline-flex min-h-11 cursor-pointer items-center text-mute underline decoration-line underline-offset-4 hover:text-ink">What a yes changes</summary>
+        <ul className="flex flex-wrap gap-x-5 gap-y-1 pb-1">
+          {moves.map(([name, p]) => <li key={name}>{name} <span className={`num font-mono ${p > 0 ? "text-accent" : "text-warn"}`}>{signed(p)}</span></li>)}
+        </ul>
+      </details>
+      {number > 0 && <button type="button" onClick={back} className="mt-1 inline-flex min-h-11 items-center gap-1.5 text-sm text-mute hover:text-ink"><ArrowLeft size={14} aria-hidden="true" /> Previous question</button>}
+    </div>
+  );
+}
+
+/** The five options on plinths. Without WebGL the same scores are bars. */
+function Scores({ result, dark }) {
+  const host = useRef(null);
+  const podium = useRef(null);
+  const theme = useRef(dark);
+  theme.current = dark;
+  const reduced = useReducedMotion();
+  const [flat, setFlat] = useState(() => !hasWebGL());
+  const points = result.totals.map((t) => t.points);
+  const low = Math.min(0, ...points);
+  const high = Math.max(4, ...points);
+  const heights = points.map((p) => (result.answered ? (p - low) / (high - low) : 0));
+  const best = result.answered ? result.best.col : -1;
+  const latest = useRef(null);
+  latest.current = [heights, best];
+
+  useEffect(() => {
+    if (flat) return undefined;
+    let live = true;
+    import("../three/podium.js").then(({ Podium }) => {
+      if (!live) return;
+      podium.current = new Podium(host.current, KINDS, { dark: theme.current, reduced });
+      podium.current.set(...latest.current);
+    }).catch(() => live && setFlat(true));
+    return () => { live = false; podium.current?.dispose(); podium.current = null; };
+  }, [flat, reduced]);
+  useEffect(() => { podium.current?.setTheme(dark); }, [dark]);
+  useEffect(() => { podium.current?.set(...latest.current); }, [result]);
+
+  if (flat) return <div className="rounded-lg border border-line bg-panel p-5"><h2 className="text-base font-semibold">Scores</h2><Bars totals={result.totals} best={result.best} /></div>;
+  return (
+    <div>
+      <div ref={host} className="relative h-56 sm:h-72 lg:h-[24rem]" />
+      <ul className="grid grid-cols-5 text-center" aria-label="Scores">
+        {result.totals.map((t) => (
+          <li key={t.name} className={`text-xs leading-tight sm:text-sm ${t.col === best ? "font-semibold text-accent" : "text-mute"}`}>
+            {t.name}<span className="num mt-1 block font-mono text-base sm:text-lg">{result.answered ? signed(t.points) : "0"}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 function Result({ result, total }) {
-  if (result.answered === 0) {
-    return (
-      <aside className="rounded-md border border-line bg-panel p-5 lg:sticky lg:top-20">
-        <h2 className="font-semibold">Your starting point appears here</h2>
-        <p className="mt-2 text-mute">Answer the first question. If you are not sure, answer no: the simpler design wins until something proves otherwise.</p>
-      </aside>
-    );
-  }
+  const heading = useRef(null);
+  useEffect(() => { heading.current.focus({ preventScroll: true }); }, []);
   const { best } = result;
   const details = OPTION_DETAILS[best.name];
   const costs = decision.costs.filter((c) => details.cost.includes(c.approach));
@@ -82,12 +152,10 @@ function Result({ result, total }) {
   const done = result.answered === total;
 
   return (
-    <aside className="rounded-md border border-line bg-panel p-5 lg:sticky lg:top-20" aria-live="polite">
+    <div className="mt-2 rounded-lg border border-line bg-panel p-5 sm:p-7">
       <p className="label">{done ? "Your starting point" : `Leading after ${result.answered} of ${total}`}</p>
-      <h2 className="mt-1 text-lg font-semibold">{details.verb}</h2>
+      <h2 ref={heading} tabIndex={-1} className="mt-1 text-2xl font-bold outline-none sm:text-3xl">{details.verb}</h2>
       {result.tiedWith.length > 0 && <p className="mt-1 text-sm text-mute">Tied with {result.tiedWith.join(" and ")}. The simpler design goes first.</p>}
-
-      <Bars totals={result.totals} best={best} />
 
       {result.reasons.length > 0 && (
         <div className="mt-5">
@@ -135,7 +203,7 @@ function Result({ result, total }) {
         <a href={guideHref(guide.slug)} className="btn btn-primary">{guide.title} <ArrowRight size={14} aria-hidden="true" /></a>
         <a href="#/calculator" className="btn">Price it</a>
       </div>
-    </aside>
+    </div>
   );
 }
 

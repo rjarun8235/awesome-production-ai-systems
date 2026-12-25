@@ -3,7 +3,8 @@ import { useEffect, useState } from "react";
 // Hash routes need no server rewrites, so the build runs on GitHub Pages as plain files.
 export function parseRoute(hash) {
   const parts = hash.replace(/^#\/?/, "").split("/").filter(Boolean).map(decodeURIComponent);
-  const [page = "patterns", a, b] = parts;
+  const [page = "home", a, b] = parts;
+  if (page === "home") return { page };
   if (page === "patterns") return a ? { page: "guide", slug: a, anchor: b } : { page: "patterns" };
   if (page === "wizard" || page === "calculator") return { page };
   if (page === "decision-matrix" || page === "postmortems") return { page: "doc", slug: page, anchor: a };
