@@ -1,6 +1,6 @@
 # 01. Hybrid RAG with Reranker
 
-BM25 and dense retrieval, fused by rank, reranked, answered with checked citations, and willing to say "I don't know". About 500 lines, no framework. Pattern guide: [Production RAG](../../docs/01-production-rag/README.md).
+BM25 and dense retrieval, fused by rank, reranked, answered with checked citations, and willing to say "I don't know". About 800 lines, no framework. Pattern guide: [Production RAG](../../docs/01-production-rag/README.md).
 
 ## Run it
 
@@ -14,7 +14,7 @@ python main.py          # offline demo, no API key
 python main.py --eval           # recall@1 per retrieval stage, plus abstention
 python main.py --eval --k 3
 python main.py "How long do you keep my prompts?"
-pytest
+python -m pytest
 ```
 
 ## What `--eval` shows

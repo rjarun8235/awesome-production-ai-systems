@@ -15,7 +15,7 @@ python main.py levers --preset rag      # what each optimization saves
 python main.py levers --preset agent --steps 16
 python main.py queue                    # what utilization does to p95
 python main.py gpu --model llama-3.1-8b --gpu L4 --weight-bytes 1
-pytest
+python -m pytest
 ```
 
 ## What is measured and what is assumed

@@ -31,7 +31,7 @@ curl -s localhost:8080/v1/chat/completions -H "Authorization: Bearer demo-key" \
   -H "Content-Type: application/json" \
   -d '{"model": "auto", "messages": [{"role": "user", "content": "ping"}]}'
 python main.py bench    # overhead added by the gateway itself
-pytest
+python -m pytest
 ```
 
 ## Use real providers
