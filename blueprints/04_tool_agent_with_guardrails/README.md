@@ -20,11 +20,13 @@ python main.py          # five situations, offline, no API key
 ```
 
 ```bash
-python main.py --ask "Refund 20 USD on A-1001"   # your model, approvals in the terminal
+LLM_MODE=openai python main.py --ask "Refund 20 USD on A-1001"   # your model, approvals in the terminal
 python -m pytest
 ```
 
-`--ask` uses `OPENAI_API_KEY` if set, then a local Ollama, then the script. `LLM_MODE` forces one of them.
+`LLM_MODE` picks the model: `openai` (needs `OPENAI_API_KEY`, billed to it), `ollama`, or `mock`, the default script.
+
+The demo's fifth scene simulates a restart inside one process. [`tests/test_process_restart.py`](tests/test_process_restart.py) does it for real: it kills the worker process just before or just after the payment reaches a ledger on disk, starts a new process, and checks that the refund was paid once.
 
 ## How it works
 
