@@ -6,11 +6,13 @@ The bar for this repo is simple: **would this page help an on-call engineer at 3
 
 | Contribution | Effort | What we need |
 |---|---|---|
-| Fix a number | 5 minutes | The new value, a public source, and the date you checked it |
+| Fix a number | 5 minutes | The new value, a public source, and the date you checked it. No time for a PR? [Report it](../../issues/new?template=correct-a-number.yml) |
 | Add a failure mode or postmortem | 30 minutes | Symptom, root cause, fix, and how you would have caught it earlier |
 | Propose a pattern | A few hours | An accepted [pattern proposal](../../issues/new?template=propose-pattern.yml), then a PR using the template below |
 
 You do not need permission to fix a number, a typo or a bug. For a new pattern, open the proposal first so nobody writes 2,000 words that overlap an existing page.
+
+Questions and war stories go in [Discussions](../../discussions). Vulnerabilities go through the [private form](SECURITY.md).
 
 ## Rules that keep the quality up
 
@@ -47,7 +49,7 @@ python .github/scripts/check_docs.py          # 7-section template, tables, inte
 cd site && npm ci && npm run validate:mermaid && npm test && npm run build
 ```
 
-External links are checked in a separate, non-blocking CI job because third-party sites rate-limit bots.
+External links are not checked on pull requests, because third-party sites rate-limit bots. A weekly job checks them and opens an issue when one is gone.
 
 ## Pattern template
 
@@ -124,6 +126,18 @@ Add postmortems to [`docs/12-postmortems-and-antipatterns/postmortems.md`](docs/
 
 1. Fork, branch, commit. Small PRs are reviewed faster.
 2. Fill in the PR checklist. Reviewers check numbers first, prose second.
-3. CI must be green. If the link checker flags a site that works in your browser, say so in the PR.
+3. **All checks** must be green before a merge. If this is your first PR here, the checks wait until the maintainer starts them.
+4. Your PR becomes one commit, and its title becomes the commit message. Write the title as the change: "docs: correct the rerank price in guide 01".
+
+What runs on every PR:
+
+| Check | What it proves |
+|---|---|
+| Blueprints | Lint, format and tests on Python 3.11 and 3.14, with no API key. The eval gate still blocks a bad prompt |
+| Docs | Guides follow the template, internal links resolve, diagrams parse |
+| Pattern Explorer | Site tests pass and the site builds |
+| New dependencies | Nothing you add has a known high-severity vulnerability |
+
+After a merge, the [explorer](https://rjarun8235.github.io/awesome-production-ai-systems/) updates by itself.
 
 By contributing you agree that your work is released under the [MIT License](LICENSE), and that you will follow the [Code of Conduct](CODE_OF_CONDUCT.md).

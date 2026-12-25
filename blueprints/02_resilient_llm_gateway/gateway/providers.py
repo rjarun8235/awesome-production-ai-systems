@@ -72,7 +72,8 @@ class OpenAICompatibleProvider:
         self._url = f"{config.base_url.rstrip('/')}/chat/completions"
 
     def _payload(self, request: ChatRequest, *, stream: bool) -> dict:
-        limit = "max_completion_tokens" if "api.openai.com" in self._url else "max_tokens"
+        is_openai = httpx.URL(self._url).host == "api.openai.com"
+        limit = "max_completion_tokens" if is_openai else "max_tokens"
         payload = {
             "model": self.config.model,
             "messages": [m.model_dump() for m in request.messages],

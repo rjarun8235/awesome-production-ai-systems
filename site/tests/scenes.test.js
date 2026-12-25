@@ -63,7 +63,7 @@ test("times come from the guide, and every figure in a caption is in the documen
       assert.deepEqual(clock, [...clock].sort((a, b) => a - b), `${name}/${run}: the clock runs backwards`);
       for (const say of [...steps.map((s) => s.say), outcome]) {
         for (const [figure] of say.matchAll(/\$?\d[\d.,–]*\d%?|\$?\d%?/g)) {
-          const at = new RegExp(`(^|[^\\d.,])${figure.replace(/[.$]/g, "\\$&")}(?![\\d]|[.,]\\d)`);
+          const at = new RegExp(`(^|[^\\d.,])${figure.replace(/[\\.$]/g, "\\$&")}(?![\\d]|[.,]\\d)`);
           assert.match(text, at, `${name}/${run}: "${figure}" in "${say}"`);
         }
       }

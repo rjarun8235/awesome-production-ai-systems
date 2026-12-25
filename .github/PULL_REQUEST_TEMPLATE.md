@@ -12,10 +12,10 @@
 
 ## Checklist
 
-- [ ] Every number is labelled as cited (with a link), measured (with a command) or a planning estimate (with its assumption)
+- [ ] Every number is labelled as cited (with a link), measured (with a command), derived (with the arithmetic) or a planning estimate (with its assumption)
 - [ ] `ruff check .`, `ruff format --check .` and `pytest` pass with no API keys set
 - [ ] `python .github/scripts/check_docs.py` passes
-- [ ] Diagrams render (`cd site && npm run validate:mermaid`)
+- [ ] If you changed a diagram, a guide or the site: `npm run validate:mermaid`, `npm test` and `npm run build` pass in `site/`
 - [ ] No confidential details, credentials or identifiable customers
 - [ ] I have disclosed any commercial interest in products I mention
 
