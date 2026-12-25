@@ -58,11 +58,11 @@ Thresholds live in `Policy` in [`eval_harness/gate.py`](eval_harness/gate.py).
 ## Use it on a real model
 
 ```bash
-export OPENAI_API_KEY=... OPENAI_MODEL=...
+export LLM_MODE=openai OPENAI_API_KEY=... OPENAI_MODEL=...
 python main.py --candidate v2 --trials 3 --report report.md
 ```
 
-With no key and Ollama running, the same command uses the local model. `LLM_MODE` forces `openai`, `ollama` or `mock`.
+`LLM_MODE=ollama` uses a local model instead. Without `LLM_MODE` the mock runs, even if a key is set, so a paid run is always a choice.
 
 **Mock mode tests the gate, not a model.** The mock is a set of rules that reads the prompt text: delete the injection rule from `prompts/v2.md` and the injection cases fail. Labels in `data/` were written for this repo. Replace `data/golden.jsonl` with cases from your own traces, starting with the ones that caused incidents.
 
