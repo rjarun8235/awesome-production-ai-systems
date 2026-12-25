@@ -121,7 +121,11 @@ def test_provider_errors_are_caught_per_case():
         raise LLMError("HTTP 503")
 
     results = run_suite(
-        load_golden()[:3], "p", ChatClient(broken, mode="mock"), ChatClient(judge_model, mode="mock"), "r"
+        load_golden()[:3],
+        "p",
+        ChatClient(broken, mode="mock"),
+        ChatClient(judge_model, mode="mock"),
+        "r",
     )
     assert all(r.errored for r in results)
 
