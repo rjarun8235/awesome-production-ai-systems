@@ -50,7 +50,7 @@ Each number is labelled in its guide as *Cited* (public source linked), *Measure
 
 ## 3-Minute Quickstart
 
-You need Python 3.11 or newer. No API key, no GPU, no Docker.
+You need Python 3.11 or newer. No API key, no GPU, no Docker. If `pip` refuses to install outside a virtual environment, run `python3 -m venv .venv && source .venv/bin/activate` first.
 
 ```bash
 git clone https://github.com/rjarun8235/awesome-production-ai-systems.git && cd awesome-production-ai-systems
