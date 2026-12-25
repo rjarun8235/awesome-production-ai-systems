@@ -16,9 +16,10 @@ Questions and war stories go in [Discussions](../../discussions). Vulnerabilitie
 
 ## Rules that keep the quality up
 
-1. **Every number has a label.** Use one of these four, exactly:
+1. **Every number has a label.** Use one of these five, exactly:
    - *Cited*: link the public source inline, next to the number.
-   - *Measured*: link the command in `blueprints/` that reproduces it.
+   - *Measured*: code was timed or scored. Link the command in `blueprints/` that reproduces it, and say so next to the number if the data or the model is a mock.
+   - *Simulated*: output of the simulator from stated inputs. Link the command. Everything from blueprint 05 is this, never *Measured*.
    - *Planning estimate*: say so, and state the assumption that would change it.
    - *Derived*: arithmetic on numbers already on the page. Show the arithmetic.
 2. **Every failure mode has a concrete fix.** "Improve the prompt" and "add monitoring" are not fixes. Name the check, the threshold and where it runs.
@@ -80,7 +81,7 @@ Explain the two or three decisions the diagram encodes. Show the fallback path, 
 
 | Metric | p50 | p95 | Basis |
 |---|---|---|---|
-| End-to-end latency | | | Cited / Measured / Planning estimate / Derived |
+| End-to-end latency | | | Cited / Measured / Simulated / Planning estimate / Derived |
 
 Include cost per 1K requests, the failure budget, and the first bottleneck you hit at scale.
 

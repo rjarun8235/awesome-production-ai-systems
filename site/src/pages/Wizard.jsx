@@ -4,11 +4,11 @@ import decision from "../generated/decision.json";
 import index from "../generated/index.json";
 import { hasWebGL, useReducedMotion } from "../lib/env.js";
 import { guideHref } from "../lib/route.js";
-import { EXAMPLES, OPTION_DETAILS, score } from "../lib/wizard.js";
+import { EXAMPLES, OPTION_DETAILS, RULES_QUESTION, score } from "../lib/wizard.js";
 
 const blank = () => decision.questions.map(() => null);
 const signed = (n) => (n > 0 ? `+${n}` : n < 0 ? `−${Math.abs(n)}` : "0");
-const KINDS = ["model", "shelf", "wheel", "agent", "team"]; // in the order of decision.options
+const KINDS = ["model", "queue", "shelf", "wheel", "agent", "team"]; // in the order of decision.options
 
 export default function Wizard({ dark }) {
   const [answers, setAnswers] = useState(blank);
@@ -20,6 +20,7 @@ export default function Wizard({ dark }) {
   const answer = (value) => {
     const next = answers.map((a, j) => (at === j ? value : a));
     setAnswers(next);
+    if (at === RULES_QUESTION && value) { setAt(total); return; }
     const open = [...next.keys()].filter((i) => next[i] === null);
     setAt(open.find((i) => i > at) ?? open[0] ?? total);
   };
@@ -30,7 +31,7 @@ export default function Wizard({ dark }) {
     <>
       <h1 className="h-page">Which architecture should you start with?</h1>
       <p className="mt-3 max-w-2xl text-mute">
-        Eight questions, scored in your browser. The weights come from the <a href="#/decision-matrix" className="link">decision matrix</a>, so you can argue with them.
+        Up to ten questions, scored in your browser. The first one can end it: some problems need no AI. The weights come from the <a href="#/decision-matrix" className="link">decision matrix</a>, so you can argue with them.
       </p>
       <div className="mt-3 flex flex-wrap items-center gap-x-4 text-sm">
         <span className="text-mute">Fill in an example</span>
@@ -74,6 +75,7 @@ function Question({ number, answers, answer, back }) {
   // Each answer brings a new question, so the keyboard and the screen reader go with it.
   useEffect(() => { if (mounted.current) heading.current.focus({ preventScroll: true }); }, []);
   const { text, points } = decision.questions[number];
+  const gate = number === RULES_QUESTION;
   const moves = decision.options.map((name, i) => [name, points[i]]).filter(([, p]) => p !== 0);
   return (
     <div className="mt-2 rounded-lg border border-line bg-panel p-5 sm:p-7">
@@ -84,19 +86,19 @@ function Question({ number, answers, answer, back }) {
           <button key={label} type="button" aria-pressed={answers[number] === value} onClick={() => answer(value)} className={`btn min-h-14 text-base ${answers[number] === value ? "!border-accent !bg-soft" : ""}`}>{label}</button>
         ))}
       </div>
-      <p className="mt-4 text-sm text-mute">Not sure? Answer no. The simpler design wins until something proves otherwise.</p>
-      <details className="mt-2 text-sm">
+      <p className="mt-4 text-sm text-mute">{gate ? "Yes ends the wizard here. Not sure? Answer no and keep going." : "Not sure? Answer no. The simpler design wins until something proves otherwise."}</p>
+      {!gate && <details className="mt-2 text-sm">
         <summary className="inline-flex min-h-11 cursor-pointer items-center text-mute underline decoration-line underline-offset-4 hover:text-ink">What a yes changes</summary>
         <ul className="flex flex-wrap gap-x-5 gap-y-1 pb-1">
           {moves.map(([name, p]) => <li key={name}>{name} <span className={`num font-mono ${p > 0 ? "text-accent" : "text-warn"}`}>{signed(p)}</span></li>)}
         </ul>
-      </details>
+      </details>}
       {number > 0 && <button type="button" onClick={back} className="mt-1 inline-flex min-h-11 items-center gap-1.5 text-sm text-mute hover:text-ink"><ArrowLeft size={14} aria-hidden="true" /> Previous question</button>}
     </div>
   );
 }
 
-/** The five options on plinths. Without WebGL the same scores are bars. */
+/** The six designs that use a model on plinths. Without WebGL the same scores are bars. */
 function Scores({ result, dark }) {
   const host = useRef(null);
   const podium = useRef(null);
@@ -108,7 +110,7 @@ function Scores({ result, dark }) {
   const low = Math.min(0, ...points);
   const high = Math.max(4, ...points);
   const heights = points.map((p) => (result.answered ? (p - low) / (high - low) : 0));
-  const best = result.answered ? result.best.col : -1;
+  const best = result.answered ? result.best.col : -1; // -1 lights none, also for plain code
   const latest = useRef(null);
   latest.current = [heights, best];
 
@@ -129,7 +131,7 @@ function Scores({ result, dark }) {
   return (
     <div>
       <div ref={host} className="relative h-56 sm:h-72 lg:h-[24rem]" />
-      <ul className="grid grid-cols-5 text-center" aria-label="Scores">
+      <ul className="grid grid-cols-6 text-center" aria-label="Scores">
         {result.totals.map((t) => (
           <li key={t.name} className={`text-xs leading-tight sm:text-sm ${t.col === best ? "font-semibold text-accent" : "text-mute"}`}>
             {t.name}<span className="num mt-1 block font-mono text-base sm:text-lg">{result.answered ? signed(t.points) : "0"}</span>
@@ -149,7 +151,7 @@ function Result({ result, total }) {
   const exits = decision.exits.filter((e) => e.at === details.exit);
   const guide = index.patterns.find((p) => p.slug === details.guide);
   const agentic = best.name.endsWith("agent");
-  const done = result.answered === total;
+  const done = result.rules || result.answered === total;
 
   return (
     <div className="mt-2 rounded-lg border border-line bg-panel p-5 sm:p-7">
@@ -157,6 +159,7 @@ function Result({ result, total }) {
       <h2 ref={heading} tabIndex={-1} className="mt-1 text-2xl font-bold outline-none sm:text-3xl">{details.verb}</h2>
       {result.tiedWith.length > 0 && <p className="mt-1 text-sm text-mute">Tied with {result.tiedWith.join(" and ")}. The simpler design goes first.</p>}
 
+      {result.rules && <p className="mt-4 text-sm text-mute">You said rules, a query or a form would handle almost every case. That design needs no tokens and no eval set, and you can test every branch.</p>}
       {result.reasons.length > 0 && (
         <div className="mt-5">
           <h3 className="text-sm font-semibold">Why</h3>
@@ -177,7 +180,7 @@ function Result({ result, total }) {
           {costs.map((c) => (
             <div key={c.approach}>
               <dt className="text-mute">{c.approach}</dt>
-              <dd className="num">{c.cost} per 1K requests. p50 / p95: {c.latency}</dd>
+              <dd className="num">{result.rules ? `${c.cost}. Answers in ${c.latency.toLowerCase()}` : `${c.cost} per 1K requests. p50 / p95: ${c.latency}`}</dd>
             </div>
           ))}
         </dl>
@@ -200,8 +203,12 @@ function Result({ result, total }) {
       </div>
 
       <div className="mt-6 flex flex-wrap gap-3">
-        <a href={guideHref(guide.slug)} className="btn btn-primary">{guide.title} <ArrowRight size={14} aria-hidden="true" /></a>
-        <a href="#/calculator" className="btn">Price it</a>
+        {guide ? (
+          <>
+            <a href={guideHref(guide.slug)} className="btn btn-primary">{guide.title} <ArrowRight size={14} aria-hidden="true" /></a>
+            <a href="#/calculator" className="btn">Price it</a>
+          </>
+        ) : <a href="#/decision-matrix" className="btn btn-primary">See when that changes <ArrowRight size={14} aria-hidden="true" /></a>}
       </div>
     </div>
   );

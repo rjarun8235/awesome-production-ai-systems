@@ -1,7 +1,7 @@
 """Tool agent with guardrails. Runs offline with no API key.
 
 python main.py                                 # five situations with a scripted model
-python main.py --ask "Refund 20 USD on A-1001" # your model, with approvals at the terminal
+python main.py --ask "Refund 20 USD on A-1001" # approvals at the terminal, LLM_MODE picks the model
 """
 
 from __future__ import annotations
@@ -51,14 +51,16 @@ def demo() -> None:
     show(run)
     print(f"     emails sent: {len(shop.emails)}")
 
-    print("\n5. Large refund: approved after a restart, executed once")
+    # Both agents share this process and one in-memory shop. For separate processes, a kill in the
+    # middle of the payment and a ledger on disk, see tests/test_process_restart.py.
+    print("\n5. Large refund: approved after a simulated restart, executed once")
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as folder:
         path = Path(folder) / "runs.db"
         agent, shop = new(REFUND_LARGE, RunStore(path))
         run = agent.start("Refund A-1002 in full")
         show(run)
         restarted = Agent(shop.registry(), agent.llm, RunStore(path))
-        print("   process restarts, reviewer approves")
+        print("   new agent loads the saved run, reviewer approves")
         show(restarted.decide(run.id, run.pending["digest"], approve=True, by="demo"))
         print(f"     refunds issued: {len(shop.refunds)}")
 

@@ -2,6 +2,8 @@
 
 import json
 import math
+from copy import deepcopy
+from dataclasses import replace
 
 import pytest
 from cost_sim import (
@@ -77,6 +79,34 @@ def test_cascade_pays_for_both_models_on_escalation():
     assert cost.total_usd == pytest.approx(0.25 + 0.25 * 2.5)
     always = cost_per_1k(workload(cascade_model="small", escalation_rate=1.0), PRICING)
     assert always.total_usd > cost_per_1k(workload(), PRICING).total_usd
+
+
+def test_long_prompts_pay_the_long_context_price_for_the_whole_call():
+    long = Workload(
+        model="gpt-6.1-terra", prefix_tokens=0, fresh_tokens=300_000, output_tokens=1_000
+    )
+    # 300,000 x $2/M + 1,000 x $7.50/M = $0.6075 per request
+    assert cost_per_1k(long).total_usd == pytest.approx(607.50)
+    # The limit itself is still the normal price: 272,000 x $1/M + 1,000 x $5/M.
+    edge = replace(long, fresh_tokens=272_000)
+    assert cost_per_1k(edge).total_usd == pytest.approx(277.00)
+    # Cached tokens count towards the limit and are read at the long price: 0.10, not 0.05.
+    cached = replace(long, prefix_tokens=290_000, fresh_tokens=10_000, prompt_cache_hit_rate=1.0)
+    assert cost_per_1k(cached).input_usd == pytest.approx(29.0 + 20.0)
+
+
+def test_an_agent_changes_price_at_the_call_that_crosses_the_limit():
+    pricing = deepcopy(PRICING)
+    pricing["models"]["big"]["long_context"] = {
+        "above_input_tokens": 2_500,
+        "input": 2.0,
+        "output": 7.5,
+        "cached_input": 0.2,
+    }
+    # Calls of 1,500, 2,500 and 3,500 tokens. Only the last one is above the limit.
+    cost = cost_per_1k(workload(steps=3, growth_tokens=1000), pricing)
+    assert cost.input_usd == pytest.approx(1.5 + 2.5 + 3.5 * 2)
+    assert cost.output_usd == pytest.approx(1.0 + 1.0 + 1.5)
 
 
 @pytest.mark.parametrize(

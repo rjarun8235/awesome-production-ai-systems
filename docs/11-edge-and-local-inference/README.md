@@ -69,7 +69,7 @@ For Llama 3.1 8B: `2 × 32 × 8 × 128 × 2 bytes = 128 KiB` per token, so one f
 
 ## 3. Production Numbers & Budget Table
 
-**How many full 8K sequences fit** (measured with `python main.py gpu` in [blueprint 05](../../blueprints/05_cost_latency_simulator/README.md); real requests are shorter, so real concurrency is higher):
+**How many full 8K sequences fit** (simulated with `python main.py gpu` in [blueprint 05](../../blueprints/05_cost_latency_simulator/README.md); real requests are shorter, so real concurrency is higher):
 
 | Model | GPU | Precision | Full 8K sequences |
 |---|---|---|---|
@@ -94,7 +94,7 @@ For Llama 3.1 8B: `2 × 32 × 8 × 128 × 2 bytes = 128 KiB` per token, so one f
 | Cost per 1K chat requests at 300 tokens out | $0.15 at 2,500 tokens/s, against $0.27 on a small hosted model | Planning estimate: hosted price includes 1,000 fresh and 1,500 cached input tokens. The GPU figure ignores prefill time, redundancy and people |
 | Minimum production footprint | 2 replicas in 2 zones: about $6,400 per month on H100 | Derived: 2 × $4.40 × 730 hours |
 | Failure budget | 99.5% without an API fallback, 99.9% with one | Planning estimate |
-| First bottleneck | KV cache memory, then prefill compute for long prompts | Measured: see the table above |
+| First bottleneck | KV cache memory, then prefill compute for long prompts | Simulated: see the table above |
 
 ## 4. Top 5 Production Failure Modes & Mitigations
 
@@ -141,7 +141,7 @@ For Llama 3.1 8B: `2 × 32 × 8 × 128 × 2 bytes = 128 KiB` per token, so one f
 
 ## 7. Runnable Blueprint Link
 
-[`blueprints/05_cost_latency_simulator`](../../blueprints/05_cost_latency_simulator/README.md) includes the GPU memory and unit cost calculator: `python main.py gpu --model llama-3.1-8b --gpu L4 --weight-bytes 1`. Every other blueprint also runs against a local model: start Ollama, and they detect it when no API key is set.
+[`blueprints/05_cost_latency_simulator`](../../blueprints/05_cost_latency_simulator/README.md) includes the GPU memory and unit cost calculator: `python main.py gpu --model llama-3.1-8b --gpu L4 --weight-bytes 1`. The other blueprints also run against a local model: start Ollama and set `LLM_MODE=ollama`. The gateway reads its providers from a config file instead.
 
 ## Further Reading
 

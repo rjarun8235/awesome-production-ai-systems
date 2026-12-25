@@ -110,6 +110,13 @@ def cmd_fixtures(_: argparse.Namespace) -> None:
     cases["chat_cascade"] = Workload.from_preset(
         presets["chat"], model="gpt-6.2-sol", cascade_model="gpt-6-luna", escalation_rate=0.25
     )
+    # One call above the long-context limit, and an agent run that crosses it on the way.
+    cases["long_context_call"] = Workload(
+        model="gpt-6.1-terra", prefix_tokens=0, fresh_tokens=300_000, output_tokens=1_000
+    )
+    cases["long_context_agent"] = Workload.from_preset(
+        presets["agent"], prefix_tokens=200_000, growth_tokens=12_000
+    )
     out = {
         name: {
             "workload": asdict(w),

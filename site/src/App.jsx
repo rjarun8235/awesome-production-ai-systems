@@ -90,7 +90,11 @@ export default function App() {
 
       <footer className="border-t border-line pb-[calc(3.5rem+env(safe-area-inset-bottom))] md:pb-0">
         <div className="mx-auto flex max-w-[90rem] flex-wrap justify-between gap-x-8 gap-y-2 px-4 py-6 text-sm text-mute sm:px-6">
-          <p>By Raj Arun, Head of Tech &amp; AI. MIT License. <a className="link md:hidden" href={index.repo} target="_blank" rel="noopener noreferrer">GitHub</a></p>
+          <p>
+            By <a className="link" href="https://www.linkedin.com/in/raj-arun-r/" target="_blank" rel="noopener noreferrer">Raj Arun</a>, Head of Tech &amp; AI, author of{" "}
+            <a className="link" href="https://orangeava.com/products/mastering-large-language-models-with-python" target="_blank" rel="noopener noreferrer">Mastering Large Language Models with Python</a>. MIT License.{" "}
+            <a className="link md:hidden" href={index.repo} target="_blank" rel="noopener noreferrer">GitHub</a>
+          </p>
           <p>
             List prices from {new Date(`${pricing.snapshot_date}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}.{" "}
             <a className="link" href={`${index.repo}/blob/main/CONTRIBUTING.md`} target="_blank" rel="noopener noreferrer">Correct a number</a>

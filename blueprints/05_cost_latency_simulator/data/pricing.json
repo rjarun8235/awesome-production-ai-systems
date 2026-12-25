@@ -2,6 +2,7 @@
   "snapshot_date": "2026-12-25",
   "unit": "USD per 1M tokens",
   "note": "List prices copied from the provider pages below. Prices change often: re-check before you budget.",
+  "long_context_note": "When one call sends more input tokens than above_input_tokens, cached tokens included, the long_context prices apply to every token in that call. Models without the field list one price for every length.",
   "models": {
     "gpt-6.3-astra": {
       "provider": "OpenAI",
@@ -10,6 +11,12 @@
       "output": 40.0,
       "cached_input": 0.4,
       "cache_write_multiplier": 1.25,
+      "long_context": {
+        "above_input_tokens": 272000,
+        "input": 16.0,
+        "output": 60.0,
+        "cached_input": 0.8
+      },
       "source": "https://developers.openai.com/api/docs/pricing"
     },
     "gpt-6.2-sol": {
@@ -19,6 +26,12 @@
       "output": 10.0,
       "cached_input": 0.1,
       "cache_write_multiplier": 1.25,
+      "long_context": {
+        "above_input_tokens": 272000,
+        "input": 4.0,
+        "output": 15.0,
+        "cached_input": 0.2
+      },
       "source": "https://developers.openai.com/api/docs/pricing"
     },
     "gpt-6.1-terra": {
@@ -28,6 +41,12 @@
       "output": 5.0,
       "cached_input": 0.05,
       "cache_write_multiplier": 1.25,
+      "long_context": {
+        "above_input_tokens": 272000,
+        "input": 2.0,
+        "output": 7.5,
+        "cached_input": 0.1
+      },
       "source": "https://developers.openai.com/api/docs/pricing"
     },
     "gpt-6-luna": {
@@ -37,6 +56,12 @@
       "output": 0.5,
       "cached_input": 0.01,
       "cache_write_multiplier": 1.25,
+      "long_context": {
+        "above_input_tokens": 272000,
+        "input": 0.2,
+        "output": 0.75,
+        "cached_input": 0.02
+      },
       "source": "https://developers.openai.com/api/docs/pricing"
     },
     "claude-opus-5.6": {
@@ -64,6 +89,12 @@
       "output": 0.5,
       "cached_input": 0.01,
       "cache_write_multiplier": 1.25,
+      "long_context": {
+        "above_input_tokens": 100000,
+        "input": 0.5,
+        "output": 2.5,
+        "cached_input": 0.05
+      },
       "source": "https://platform.claude.com/docs/en/about-claude/pricing"
     },
     "gemini-4-carbon": {

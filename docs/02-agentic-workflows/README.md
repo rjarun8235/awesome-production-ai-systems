@@ -65,17 +65,17 @@ Three decisions make this survivable:
 |---|---|---|---|
 | One model step | 2.6 s | 4 s | Planning estimate: mid-size model, 200 tokens out |
 | One tool call | 250 ms | 1.2 s | Planning estimate: internal APIs |
-| 8-step task | 25 s | 51 s | Measured with the [simulator](../../blueprints/05_cost_latency_simulator/README.md), p95 runs take 16 steps |
-| 40-step task, larger model | 3.5 min | 8.1 min | Measured: same simulator, planning inputs |
+| 8-step task | 25 s | 51 s | Simulated with the [simulator](../../blueprints/05_cost_latency_simulator/README.md), p95 runs take 16 steps |
+| 40-step task, larger model | 3.5 min | 8.1 min | Simulated: same simulator, planning inputs |
 
 | Budget item | Value | Basis |
 |---|---|---|
-| Cost per 1K tasks, 8 steps | $24.88 | Measured: `python main.py`, list prices |
-| Same, without prompt caching | $62.42 (2.5 times) | Measured: `python main.py levers --preset agent` |
-| Cost per 1K tasks, 16 steps | $60.18 cached, $183.60 uncached | Measured: same command with `--steps 16` |
+| Cost per 1K tasks, 8 steps | $24.88 | Simulated: `python main.py`, list prices |
+| Same, without prompt caching | $62.42 (2.5 times) | Simulated: `python main.py levers --preset agent` |
+| Cost per 1K tasks, 16 steps | $60.18 cached, $183.60 uncached | Simulated: same command with `--steps 16` |
 | Default limits | 12 steps, 40K tokens, 120 s active time, 3 identical calls | Planning estimate: set each at about twice your observed p95 |
 | Failure budget | ≥ 95% of tasks end in success or an explained stop. Zero duplicate side effects | Planning estimate |
-| First bottleneck | Context growth. Every step re-sends the history, so doubling steps multiplies cost by about 2.4 cached and 2.9 uncached | Measured: compare the two rows above |
+| First bottleneck | Context growth. Every step re-sends the history, so doubling steps multiplies cost by about 2.4 cached and 2.9 uncached | Simulated: compare the two rows above |
 
 **Reliability compounds.** At 98% success per step, 8 steps give 85% and 20 steps give 67%. Validation and repair after each step matter more than a slightly better model.
 

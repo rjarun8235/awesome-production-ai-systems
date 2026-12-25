@@ -88,7 +88,7 @@ function FlatMap({ scene, tone, onNode, describe, className }) {
   const [x0, x1, z0, z1] = [Math.min(...xs) - 1.7, Math.max(...xs) + 1.7, Math.min(...zs) - 1.2, Math.max(...zs) + 1.2];
   return (
     <div className={`flat-map ${className}`}>
-      <div className="relative m-auto w-full" style={{ aspectRatio: `${x1 - x0} / ${z1 - z0}` }}>
+      <div className="flat-board" style={{ "--ratio": (x1 - x0) / (z1 - z0) }}>
         <svg viewBox={`${x0} ${z0} ${x1 - x0} ${z1 - z0}`} className="absolute inset-0 size-full text-line" aria-hidden="true">
           {scene.edges.map((e) => (
             <polyline key={`${e.a}-${e.b}`} points={edgePoints(scene.nodes, e).map((p) => p.join(",")).join(" ")} fill="none" stroke="currentColor" strokeWidth="0.1" strokeDasharray={e.dashed ? "0.25 0.2" : undefined} />

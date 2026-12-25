@@ -232,9 +232,14 @@ function parseDecisionMatrix() {
   const { sections } = splitSections(read("docs/00-decision-matrix.md"));
   const rows = (title) => tableRows(must(sections.find((s) => s.title === title)?.body, title));
   const [head, ...questions] = rows("Score your problem");
+  // The first question is a gate: yes means plain code, so it has no points.
+  const gate = must(read("docs/00-decision-matrix.md").match(/\*\*Question 1:\*\* (.+?\?)/)?.[1], "Question 1");
   return {
     options: head.slice(1),
-    questions: questions.map(([text, ...points]) => ({ text: plain(text), points: points.map((p) => Number(p.replace("−", "-"))) })),
+    questions: [
+      { text: plain(gate), points: head.slice(1).map(() => 0) },
+      ...questions.map(([text, ...points]) => ({ text: plain(text), points: points.map((p) => Number(p.replace("−", "-"))) })),
+    ],
     costs: rows("What each choice costs").slice(1).map(([approach, cost, latency, fixes, not, page]) => ({
       approach: plain(approach), cost: plain(cost), latency: plain(latency), fixes: plain(fixes), not: plain(not), page: plain(page),
     })),
