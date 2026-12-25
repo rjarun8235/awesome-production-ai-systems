@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 368" width="1280" height="368" role="img" aria-labelledby="t d">
+  <title id="t">The System Design Primer for Production AI and Agentic Systems</title>
+  <desc id="d">A request flows through a gateway with a cache and a fallback path to an agent, retrieval and a model, while traces and evals feed back into the release gate.</desc>
+  <style>
+    :root { --bg:#F7F8F6; --panel:#FFFFFF; --ink:#14201C; --mute:#51605A; --line:#CBD3CE; --accent:#0F766E; --soft:#DDEDE9; --warn:#A8480B; --warnsoft:#F8E7DA; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg:#0E1412; --panel:#151D1A; --ink:#E7EDEA; --mute:#A3B1AB; --line:#33403B; --accent:#58CDB9; --soft:#17332E; --warn:#F2A65E; --warnsoft:#3A2614; }
+    }
+    text { font-family: ui-sans-serif, -apple-system, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; }
+    .mute { fill: var(--mute); } .acc { fill: var(--accent); } .warn { fill: var(--warn); }
+    .bg { fill: var(--bg); stroke: var(--line); } .box { fill: var(--panel); stroke: var(--line); stroke-width:1.5; }
+    .key { fill: var(--soft); stroke: var(--accent); stroke-width:1.5; } .hot { fill: var(--warnsoft); stroke: var(--warn); stroke-width:1.5; }
+    .ln { fill:none; stroke: var(--mute); stroke-width:2; } .la { fill:none; stroke: var(--accent); stroke-width:2; } .lw { fill:none; stroke: var(--warn); stroke-width:2; stroke-dasharray:6 5; }
+  </style>
+  <defs>
+    <marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--mute)"/></marker>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--accent)"/></marker>
+    <marker id="w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warn)"/></marker>
+  </defs>
+  <rect x="1" y="1" width="1278" height="366" rx="14" class="bg"/>
+  <text x="56" y="92" font-size="19" font-weight="500" text-anchor="start" class="mono acc">awesome-production-ai-systems</text>
+  <text x="56" y="154" font-size="46" font-weight="700" text-anchor="start" class="">The System Design Primer</text>
+  <text x="56" y="206" font-size="46" font-weight="700" text-anchor="start" class="">for Production AI</text>
+  <text x="56" y="258" font-size="46" font-weight="700" text-anchor="start" class="">&amp; Agentic Systems</text>
+  <text x="56" y="306" font-size="19" font-weight="400" text-anchor="start" class="mute">Visual architectures, cost and latency budgets,</text>
+  <text x="56" y="332" font-size="19" font-weight="400" text-anchor="start" class="mute">failure-mode playbooks, runnable Python blueprints.</text>
+  <rect x="672" y="150" width="104" height="60" rx="8" class="box"/>
+  <text x="724.0" y="186.0" font-size="17" font-weight="600" text-anchor="middle" class="">Request</text>
+  <rect x="822" y="150" width="122" height="60" rx="8" class="key"/>
+  <text x="883.0" y="186.0" font-size="17" font-weight="600" text-anchor="middle" class="">Gateway</text>
+  <rect x="990" y="150" width="104" height="60" rx="8" class="box"/>
+  <text x="1042.0" y="186.0" font-size="17" font-weight="600" text-anchor="middle" class="">Agent</text>
+  <rect x="1140" y="150" width="90" height="60" rx="8" class="box"/>
+  <text x="1185.0" y="186.0" font-size="17" font-weight="600" text-anchor="middle" class="">Model</text>
+  <rect x="822" y="58" width="122" height="50" rx="8" class="key"/>
+  <text x="883.0" y="89.0" font-size="17" font-weight="600" text-anchor="middle" class="">Cache</text>
+  <rect x="990" y="58" width="240" height="50" rx="8" class="box"/>
+  <text x="1110.0" y="89.0" font-size="17" font-weight="600" text-anchor="middle" class="">Retrieval + rerank</text>
+  <rect x="990" y="258" width="240" height="50" rx="8" class="hot"/>
+  <text x="1110.0" y="289.0" font-size="17" font-weight="600" text-anchor="middle" class="">Fallback model</text>
+  <rect x="672" y="258" width="272" height="50" rx="8" class="box"/>
+  <text x="808.0" y="289.0" font-size="17" font-weight="600" text-anchor="middle" class="">Traces, evals, release gate</text>
+  <path d="M776 180H820" class="ln" marker-end="url(#m)"/>
+  <path d="M944 180H988" class="ln" marker-end="url(#m)"/>
+  <path d="M1094 180H1138" class="ln" marker-end="url(#m)"/>
+  <path d="M883 150V110" class="la" marker-end="url(#a)"/>
+  <path d="M1042 150V110" class="ln" marker-end="url(#m)"/>
+  <path d="M920 210V234H1042V256" class="lw" marker-end="url(#w)"/>
+  <path d="M846 210V256" class="ln" marker-end="url(#m)"/>
+  <path d="M724 258V212" class="la" marker-end="url(#a)"/>
+</svg>

@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv*/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Blueprint run artifacts
+blueprints/**/runs/
+blueprints/**/*.sqlite3
+blueprints/**/report.md
+
+# Node
+node_modules/
+site/dist/
+site/src/generated/
+
+# Local
+.env
+.env.*
+!.env.example
+.DS_Store
+.idea/
+.vscode/

@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 906" width="1280" height="906" role="img" aria-labelledby="t d">
+  <title id="t">The Production AI Stack: seven-layer reference architecture</title>
+  <desc id="d">From top to bottom: experience, safety and policy, gateway and routing, orchestration, knowledge and context, models and inference, data and learning. Observability spans every layer and feeds production failures back into evaluation data.</desc>
+  <style>
+    :root { --bg:#F7F8F6; --panel:#FFFFFF; --ink:#14201C; --mute:#51605A; --line:#CBD3CE; --accent:#0F766E; --soft:#DDEDE9; --warn:#A8480B; --warnsoft:#F8E7DA; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg:#0E1412; --panel:#151D1A; --ink:#E7EDEA; --mute:#A3B1AB; --line:#33403B; --accent:#58CDB9; --soft:#17332E; --warn:#F2A65E; --warnsoft:#3A2614; }
+    }
+    text { font-family: ui-sans-serif, -apple-system, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; }
+    .mute { fill: var(--mute); } .acc { fill: var(--accent); } .warn { fill: var(--warn); }
+    .bg { fill: var(--bg); stroke: var(--line); } .box { fill: var(--panel); stroke: var(--line); stroke-width:1.5; }
+    .key { fill: var(--soft); stroke: var(--accent); stroke-width:1.5; } .hot { fill: var(--warnsoft); stroke: var(--warn); stroke-width:1.5; }
+    .ln { fill:none; stroke: var(--mute); stroke-width:2; } .la { fill:none; stroke: var(--accent); stroke-width:2; } .lw { fill:none; stroke: var(--warn); stroke-width:2; stroke-dasharray:6 5; }
+  </style>
+  <defs>
+    <marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--mute)"/></marker>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--accent)"/></marker>
+    <marker id="w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warn)"/></marker>
+  </defs>
+  <rect x="1" y="1" width="1278" height="904" rx="14" class="bg"/>
+  <text x="40" y="54" font-size="30" font-weight="700" text-anchor="start" class="">The Production AI Stack</text>
+  <text x="40" y="84" font-size="18" font-weight="400" text-anchor="start" class="mute">Seven layers, mapped to the pattern guides, each with its own slice of the latency budget.</text>
+  <rect x="40" y="112" width="1020" height="92" rx="10" class="box"/>
+  <text x="58" y="152" font-size="26" font-weight="600" text-anchor="start" class="mono acc">7</text>
+  <text x="88" y="151" font-size="18" font-weight="650" text-anchor="start" class="">Experience</text>
+  <text x="88" y="176" font-size="15" font-weight="400" text-anchor="start" class="mono mute">Guide 10</text>
+  <rect x="294" y="134" width="140" height="48" rx="7" class="bg" style="stroke-width:1.2"/>
+  <text x="364.0" y="164" font-size="15.5" font-weight="500" text-anchor="middle" class="">Chat and web</text>
+  <rect x="444" y="134" width="140" height="48" rx="7" class="bg" style="stroke-width:1.2"/>
+  <text x="514.0" y="164" font-size="15.5" font-weight="500" text-anchor="middle" class="">Public API</text>
+  <rect x="594" y="134" width="140" height="48" rx="7" class="bg" style="stroke-width:1.2"/>
+  <text x="664.0" y="164" font-size="15.5" font-weight="500" text-anchor="middle" class="">Voice, realtime</text>
+  <rect x="744" y="134" width="140" height="48" rx="7" class="bg" style="stroke-width:1.2"/>
+  <text x="814.0" y="164" font-size="15.5" font-weight="500" text-anchor="middle" class="">Batch jobs</text>
+  <text x="1046" y="152" font-size="17" font-weight="600" text-anchor="end" class="mono">20-80 ms</text>
+  <text x="1046" y="176" font-size="15" font-weight="400" text-anchor="end" class="mute">Network, UI</text>
+  <rect x="40" y="218" width="1020" height="92" rx="10" class="box"/>
+  <text x="58" y="258" font-size="26" font-weight="600" text-anchor="start" class="mono acc">6</text>
+  <text x="88" y="257" font-size="18" font-weight="650" text-anchor="start" class="">Safety and policy</text>
+  <text x="88" y="282" font-size="15" font-weight="400" text-anchor="start" class="mono mute">Guide 06</text>
+  <rect x="294" y="240" width="140" height="48" rx="7" class="bg" style="stroke-width:1.2"/>
+  <text x="364.0" y="270" font-size="15.5" font-weight="500" text-anchor="middle" class="">Injection checks</text>
+  <rect x="444" y="240" width="140" height="48" rx="7" class="bg" style="stroke-width:1.2"/>
+  <text x="514.0" y="270" font-size="15.5" font-weight="500" text-anchor="middle" class="">PII redaction</text>
+  <rect x="594" y="240" width="140" height="48" rx="7" class="bg" style="stroke-width:1.2"/>
+  <text x="664.0" y="270" font-size="15.5" font-weight="500" text-anchor="middle" class="">Output schema</text>
+  <rect x="744" y="240" width="140" height="48" rx="7" class="bg" style="stroke-width:1.2"/>
+  <text x="814.0" y="270" font-size="15.5" font-weight="500" text-anchor="middle" class="">Approvals</text>
+  <text x="1046" y="258" font-size="17" font-weight="600" text-anchor="end" class="mono">20-120 ms</text>
+  <text x="1046" y="282" font-size="15" font-weight="400" text-anchor="end" class="mute">Guards</text>
+  <rect x="40" y="324" width="1020" height="92" rx="10" class="key"/>
+  <text x="58" y="364" font-size="26" font-weight="600" text-anchor="start" class="mono acc">5</text>
+  <text x="88" y="363" font-size="18" font-weight="650" text-anchor="start" class="">Gateway and routing</text>
+  <text x="88" y="388" font-size="15" font-weight="400" text-anchor="start" class="mono mute">Guide 04</text>
+  <rect x="294" y="346" width="140" height="48" rx="7" class="bg" style="stroke-width:1.2"/>
+  <text x="364.0" y="376" font-size="15.5" font-weight="500" text-anchor="middle" class="">Rate limits</text>
+  <rect x="444" y="346" width="140" height="48" rx="7" class="bg" style="stroke-width:1.2"/>
+  <text x="514.0" y="376" font-size="15.5" font-weight="500" text-anchor="middle" class="">Semantic cache</text>
+  <rect x="594" y="346" width="140" height="48" rx="7" class="bg" style="stroke-width:1.2"/>
+  <text x="664.0" y="376" font-size="15.5" font-weight="500" text-anchor="middle" class="">Model tiering</text>
+  <rect x="744" y="346" width="140" height="48" rx="7" class="bg" style="stroke-width:1.2"/>
+  <text x="814.0" y="376" font-size="15.5" font-weight="500" text-anchor="middle" class="">Fallback chain</text>
+  <text x="1046" y="364" font-size="17" font-weight="600" text-anchor="end" class="mono">5-30 ms</text>
+  <text x="1046" y="388" font-size="15" font-weight="400" text-anchor="end" class="mute">Added by gateway</text>
+  <rect x="40" y="430" width="1020" height="92" rx="10" class="box"/>
+  <text x="58" y="470" font-size="26" font-weight="600" text-anchor="start" class="mono acc">4</text>
+  <text x="88" y="469" font-size="18" font-weight="650" text-anchor="start" class="">Orchestration</text>
+  <text x="88" y="494" font-size="15" font-weight="400" text-anchor="start" class="mono mute">Guide 02 + 03</text>
+  <rect x="294" y="452" width="140" height="48" rx="7" class="bg" style="stroke-width:1.2"/>
+  <text x="364.0" y="482" font-size="15.5" font-weight="500" text-anchor="middle" class="">Tool loop</text>
+  <rect x="444" y="452" width="140" height="48" rx="7" class="bg" style="stroke-width:1.2"/>
+  <text x="514.0" y="482" font-size="15.5" font-weight="500" text-anchor="middle" class="">State machine</text>
+  <rect x="594" y="452" width="140" height="48" rx="7" class="bg" style="stroke-width:1.2"/>
+  <text x="664.0" y="482" font-size="15.5" font-weight="500" text-anchor="middle" class="">Multi-agent</text>
+  <rect x="744" y="452" width="140" height="48" rx="7" class="bg" style="stroke-width:1.2"/>
+  <text x="814.0" y="482" font-size="15.5" font-weight="500" text-anchor="middle" class="">Checkpoints</text>
+  <text x="1046" y="470" font-size="17" font-weight="600" text-anchor="end" class="mono">1-4 s</text>
+  <text x="1046" y="494" font-size="15" font-weight="400" text-anchor="end" class="mute">Per model step</text>
+  <rect x="40" y="536" width="1020" height="92" rx="10" class="box"/>
+  <text x="58" y="576" font-size="26" font-weight="600" text-anchor="start" class="mono acc">3</text>
+  <text x="88" y="575" font-size="18" font-weight="650" text-anchor="start" class="">Knowledge and context</text>
+  <text x="88" y="600" font-size="15" font-weight="400" text-anchor="start" class="mono mute">Guide 01</text>
+  <rect x="294" y="558" width="140" height="48" rx="7" class="bg" style="stroke-width:1.2"/>
+  <text x="364.0" y="588" font-size="15.5" font-weight="500" text-anchor="middle" class="">Hybrid search</text>
+  <rect x="444" y="558" width="140" height="48" rx="7" class="bg" style="stroke-width:1.2"/>
+  <text x="514.0" y="588" font-size="15.5" font-weight="500" text-anchor="middle" class="">Reranker</text>
+  <rect x="594" y="558" width="140" height="48" rx="7" class="bg" style="stroke-width:1.2"/>
+  <text x="664.0" y="588" font-size="15.5" font-weight="500" text-anchor="middle" class="">Citations</text>
+  <rect x="744" y="558" width="140" height="48" rx="7" class="bg" style="stroke-width:1.2"/>
+  <text x="814.0" y="588" font-size="15.5" font-weight="500" text-anchor="middle" class="">Freshness, ACLs</text>
+  <text x="1046" y="576" font-size="17" font-weight="600" text-anchor="end" class="mono">150-700 ms</text>
+  <text x="1046" y="600" font-size="15" font-weight="400" text-anchor="end" class="mute">Retrieve + rerank</text>
+  <rect x="40" y="642" width="1020" height="92" rx="10" class="box"/>
+  <text x="58" y="682" font-size="26" font-weight="600" text-anchor="start" class="mono acc">2</text>
+  <text x="88" y="681" font-size="18" font-weight="650" text-anchor="start" class="">Models and inference</text>
+  <text x="88" y="706" font-size="15" font-weight="400" text-anchor="start" class="mono mute">Guide 09 + 11</text>
+  <rect x="294" y="664" width="140" height="48" rx="7" class="bg" style="stroke-width:1.2"/>
+  <text x="364.0" y="694" font-size="15.5" font-weight="500" text-anchor="middle" class="">Hosted APIs</text>
+  <rect x="444" y="664" width="140" height="48" rx="7" class="bg" style="stroke-width:1.2"/>
+  <text x="514.0" y="694" font-size="15.5" font-weight="500" text-anchor="middle" class="">vLLM serving</text>
+  <rect x="594" y="664" width="140" height="48" rx="7" class="bg" style="stroke-width:1.2"/>
+  <text x="664.0" y="694" font-size="15.5" font-weight="500" text-anchor="middle" class="">Edge, quantized</text>
+  <rect x="744" y="664" width="140" height="48" rx="7" class="bg" style="stroke-width:1.2"/>
+  <text x="814.0" y="694" font-size="15.5" font-weight="500" text-anchor="middle" class="">KV cache</text>
+  <text x="1046" y="682" font-size="17" font-weight="600" text-anchor="end" class="mono">0.4-3 s</text>
+  <text x="1046" y="706" font-size="15" font-weight="400" text-anchor="end" class="mute">First token</text>
+  <rect x="40" y="748" width="1020" height="92" rx="10" class="box"/>
+  <text x="58" y="788" font-size="26" font-weight="600" text-anchor="start" class="mono acc">1</text>
+  <text x="88" y="787" font-size="18" font-weight="650" text-anchor="start" class="">Data and learning</text>
+  <text x="88" y="812" font-size="15" font-weight="400" text-anchor="start" class="mono mute">Guide 05 + 08</text>
+  <rect x="294" y="770" width="140" height="48" rx="7" class="bg" style="stroke-width:1.2"/>
+  <text x="364.0" y="800" font-size="15.5" font-weight="500" text-anchor="middle" class="">Trace store</text>
+  <rect x="444" y="770" width="140" height="48" rx="7" class="bg" style="stroke-width:1.2"/>
+  <text x="514.0" y="800" font-size="15.5" font-weight="500" text-anchor="middle" class="">Golden sets</text>
+  <rect x="594" y="770" width="140" height="48" rx="7" class="bg" style="stroke-width:1.2"/>
+  <text x="664.0" y="800" font-size="15.5" font-weight="500" text-anchor="middle" class="">Judge calibration</text>
+  <rect x="744" y="770" width="140" height="48" rx="7" class="bg" style="stroke-width:1.2"/>
+  <text x="814.0" y="800" font-size="15.5" font-weight="500" text-anchor="middle" class="">Distillation</text>
+  <text x="1046" y="788" font-size="17" font-weight="600" text-anchor="end" class="mono">hours-days</text>
+  <text x="1046" y="812" font-size="15" font-weight="400" text-anchor="end" class="mute">Offline</text>
+  <rect x="1080" y="112" width="160" height="728" rx="10" class="hot"/>
+  <text x="1160.0" y="152" font-size="18" font-weight="650" text-anchor="middle" class="">Observability</text>
+  <text x="1160.0" y="176" font-size="15" font-weight="400" text-anchor="middle" class="mono mute">Guide 07</text>
+  <text x="1160.0" y="236" font-size="15.5" font-weight="400" text-anchor="middle" class="">Trace per request</text>
+  <text x="1160.0" y="284" font-size="15.5" font-weight="400" text-anchor="middle" class="">Span per step</text>
+  <text x="1160.0" y="332" font-size="15.5" font-weight="400" text-anchor="middle" class="">Tokens and cost</text>
+  <text x="1160.0" y="356" font-size="15.5" font-weight="400" text-anchor="middle" class="mute">by tenant, feature</text>
+  <text x="1160.0" y="404" font-size="15.5" font-weight="400" text-anchor="middle" class="">Quality sampling</text>
+  <text x="1160.0" y="452" font-size="15.5" font-weight="400" text-anchor="middle" class="">Drift alerts</text>
+  <text x="1160.0" y="500" font-size="15.5" font-weight="400" text-anchor="middle" class="">Error budgets</text>
+  <path d="M22 118V728" class="la" marker-end="url(#a)" marker-start="url(#a)"/>
+  <rect x="12" y="331.0" width="20" height="184" class="bg" style="stroke:none"/>
+  <text x="0" y="0" font-size="15" font-weight="600" text-anchor="middle" class="acc" transform="translate(27 423.0) rotate(-90)">online request path</text>
+  <path d="M1160.0 690V782H1064" class="lw" marker-end="url(#w)"/>
+  <text x="1160.0" y="656" font-size="15" font-weight="600" text-anchor="middle" class="warn">Production failures</text>
+  <text x="1160.0" y="676" font-size="15" font-weight="600" text-anchor="middle" class="warn">become eval cases</text>
+  <text x="40" y="878" font-size="17" font-weight="600" text-anchor="start" class="">Start with 00 Decision matrix. When it breaks, open 12 Postmortems.</text>
+  <text x="1240" y="878" font-size="15.5" font-weight="400" text-anchor="end" class="mute">Added latency ranges are planning estimates. Sources are in each guide.</text>
+</svg>

@@ -1,0 +1,58 @@
+name: Propose a pattern or postmortem
+description: Suggest a new production pattern, a failure mode, or a blameless postmortem.
+title: "[Pattern] "
+labels: ["pattern-proposal"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for contributing. Please answer in a few lines each. We decide on the problem and the evidence, not on polish.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What are you proposing?
+      options:
+        - New pattern
+        - New failure mode for an existing pattern
+        - Postmortem (composite or public)
+        - New or improved blueprint
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What breaks in production without this?
+      description: Describe the symptom an on-call engineer would see.
+      placeholder: "p95 latency triples whenever the provider returns 429s, because every layer retries three times."
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: What is the design, and when should people not use it?
+    validations:
+      required: true
+  - type: textarea
+    id: numbers
+    attributes:
+      label: Which numbers can you support?
+      description: Latency, cost per 1K requests, hit rate, error rate. Link a public source or a script.
+    validations:
+      required: true
+  - type: textarea
+    id: overlap
+    attributes:
+      label: Which existing page is closest, and why is this not a section in it?
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you submit
+      options:
+        - label: Nothing here is confidential, and no customer or employer is identifiable without a public source.
+          required: true
+        - label: I have disclosed any commercial interest in a product I mention.
+          required: true
+        - label: I agree to follow the Code of Conduct.
+          required: true

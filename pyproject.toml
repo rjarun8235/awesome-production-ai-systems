@@ -1,0 +1,24 @@
+# Repo-level tooling only. Each blueprint is standalone and has its own requirements.txt.
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+extend-exclude = ["site", "node_modules"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "C4", "RUF", "ASYNC", "S"]
+ignore = [
+    "S101",   # assert is fine in tests and demos
+    "S311",   # random is used for jitter and simulation, never for secrets
+    "RUF001", # typographic characters in prose strings
+]
+
+[tool.pytest.ini_options]
+testpaths = ["blueprints"]
+addopts = "-q --import-mode=importlib"
+pythonpath = [
+    "blueprints/01_hybrid_rag_with_reranker",
+    "blueprints/02_resilient_llm_gateway",
+    "blueprints/03_eval_harness_ci",
+    "blueprints/04_tool_agent_with_guardrails",
+    "blueprints/05_cost_latency_simulator",
+]

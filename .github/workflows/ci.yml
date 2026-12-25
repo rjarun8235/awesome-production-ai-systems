@@ -1,0 +1,102 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python:
+    name: Blueprints (Python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.14"]
+    env:
+      LLM_MODE: mock # never call a provider from CI
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: blueprints/*/requirements.txt
+      - name: Install
+        run: |
+          pip install "ruff==0.17.8"
+          for f in blueprints/*/requirements.txt; do pip install -r "$f"; done
+      - name: Lint
+        run: ruff check . && ruff format --check .
+      - name: Shared client is identical in every blueprint
+        run: python .github/scripts/check_shared_llm.py
+      - name: Tests
+        run: pytest
+      - name: Eval gate passes a good candidate and blocks a bad one
+        working-directory: blueprints/03_eval_harness_ci
+        run: |
+          python main.py --candidate v2 --report report.md
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
+          if python main.py --candidate v3 > /dev/null; then
+            echo "::error::The gate let a regressed prompt through" && exit 1
+          fi
+
+  docs:
+    name: Docs (template, links, Mermaid)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - name: Template, tables, internal links and anchors
+        run: python .github/scripts/check_docs.py
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - run: npm ci
+        working-directory: site
+      - name: Parse every Mermaid diagram
+        run: npm run validate:mermaid
+        working-directory: site
+
+  site:
+    name: Pattern Explorer (test and build)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - run: npm ci
+        working-directory: site
+      - run: npm test
+        working-directory: site
+      - run: npm run build
+        working-directory: site
+
+  external-links:
+    name: External links (informational)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    continue-on-error: true # third-party sites rate-limit CI runners
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - run: python .github/scripts/check_external_links.py
