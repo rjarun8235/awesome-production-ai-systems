@@ -1,0 +1,24 @@
+{"id": "exact-1", "question": "What does ERR-4013 mean?", "relevant": ["error-codes#authentication-errors"], "kind": "identifier", "groups": ["public", "engineering"]}
+{"id": "exact-2", "question": "ERR-5031 on every call", "relevant": ["error-codes#server-errors"], "kind": "identifier", "groups": ["public", "engineering"]}
+{"id": "exact-3", "question": "We keep getting ERR-4291", "relevant": ["error-codes#rate-limit-errors"], "kind": "identifier", "groups": ["public", "engineering"]}
+{"id": "exact-4", "question": "X-Signature header HMAC", "relevant": ["webhooks#verification"], "kind": "identifier", "groups": ["public", "engineering"]}
+{"id": "exact-5", "question": "which flag is model-config", "relevant": ["incident-runbook#rollback"], "kind": "identifier", "groups": ["public", "engineering"]}
+{"id": "para-1", "question": "Can I get my money back on a yearly subscription?", "relevant": ["refund-policy-2026#annual-plans"], "kind": "paraphrase", "groups": ["public", "engineering"]}
+{"id": "para-2", "question": "How do I get reimbursed for a month to month subscription?", "relevant": ["refund-policy-2026#monthly-plans"], "kind": "paraphrase", "groups": ["public", "engineering"]}
+{"id": "para-3", "question": "How long do you keep my conversations?", "relevant": ["data-retention#prompts-and-completions"], "kind": "paraphrase", "groups": ["public", "engineering"]}
+{"id": "para-4", "question": "Can our employees log in with Okta?", "relevant": ["sso-setup#supported-providers"], "kind": "paraphrase", "groups": ["public", "engineering"]}
+{"id": "para-5", "question": "How do I stop being throttled?", "relevant": ["rate-limits#raising-a-limit"], "kind": "paraphrase", "groups": ["public", "engineering"]}
+{"id": "para-6", "question": "Is there a cheaper way to run a large offline job?", "relevant": ["batch-api#when-to-use-it"], "kind": "paraphrase", "groups": ["public", "engineering"]}
+{"id": "para-7", "question": "How much warning before you switch off an old LLM?", "relevant": ["model-deprecation#notice-period"], "kind": "paraphrase", "groups": ["public", "engineering"]}
+{"id": "para-8", "question": "Where do I find my receipts?", "relevant": ["invoice-help#downloading-invoices"], "kind": "paraphrase", "groups": ["public", "engineering"]}
+{"id": "mixed-1", "question": "How many calls per minute on the Team plan?", "relevant": ["rate-limits#limits"], "kind": "mixed", "groups": ["public", "engineering"]}
+{"id": "mixed-2", "question": "Will a webhook be delivered twice?", "relevant": ["webhooks#delivery"], "kind": "mixed", "groups": ["public", "engineering"]}
+{"id": "mixed-3", "question": "Who approves a refund above 500 USD?", "relevant": ["refund-policy-2026#exceptions"], "kind": "mixed", "groups": ["public", "engineering"]}
+{"id": "mixed-4", "question": "How big can one batch be?", "relevant": ["batch-api#limits"], "kind": "mixed", "groups": ["public", "engineering"]}
+{"id": "mixed-5", "question": "How do I fix a wrong GST number on an invoice?", "relevant": ["invoice-help#tax-details"], "kind": "mixed", "groups": ["public", "engineering"]}
+{"id": "mixed-6", "question": "What if the identity provider is down?", "relevant": ["sso-setup#setup-steps"], "kind": "mixed", "groups": ["public", "engineering"]}
+{"id": "mixed-7", "question": "How long are audit logs stored?", "relevant": ["data-retention#audit-logs"], "kind": "mixed", "groups": ["public", "engineering"]}
+{"id": "none-1", "question": "What is the capital of France?", "relevant": [], "kind": "unanswerable", "groups": ["public", "engineering"]}
+{"id": "none-2", "question": "Do you support on-premise deployment on mainframes?", "relevant": [], "kind": "unanswerable", "groups": ["public", "engineering"]}
+{"id": "none-3", "question": "What is the CEO's favourite colour?", "relevant": [], "kind": "unanswerable", "groups": ["public", "engineering"]}
+{"id": "none-4", "question": "How do I bake sourdough bread?", "relevant": [], "kind": "unanswerable", "groups": ["public", "engineering"]}
