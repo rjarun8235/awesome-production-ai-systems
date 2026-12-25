@@ -18,17 +18,17 @@ python main.py gpu --model llama-3.1-8b --gpu L4 --weight-bytes 1
 python -m pytest
 ```
 
-## What is measured and what is assumed
+## What is calculated and what is assumed
 
 | Input | Source |
 |---|---|
-| Token prices | Provider list prices in [`data/pricing.json`](data/pricing.json), each with its URL and the snapshot date |
+| Token prices | Provider list prices in [`data/pricing.json`](data/pricing.json), each with its URL and the snapshot date. Some providers charge more for every token once a prompt passes a limit (272,000 tokens at OpenAI, 100,000 for Claude Haiku 5.5). The simulator applies that per model call |
 | Token counts and steps per preset | Planning estimates in [`data/workloads.json`](data/workloads.json). Replace them with your traces |
-| Time to first token, tokens per second, tool latency | Planning estimates in the same file |
+| Time to first token, tokens per second, tool latency | Planning estimates in the same file. First-token time does not grow with prompt length, so very long prompts will be slower than shown |
 | Cost arithmetic | Exact, covered by tests |
 | p50 and p95 | Monte Carlo over log-normal distributions with a fixed seed |
 
-The output is only as good as the token counts. Export a week of traces, take the median and the p95 of input, cached input, output and steps, and put those in.
+Figures from this blueprint are labelled *Simulated* in the guides. No model was called to produce them, and the output is only as good as the token counts. Export a week of traces, take the median and the p95 of input, cached input, output and steps, and put those in.
 
 ## Ideas worth stealing
 

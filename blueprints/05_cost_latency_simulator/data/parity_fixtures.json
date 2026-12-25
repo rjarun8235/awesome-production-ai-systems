@@ -286,5 +286,77 @@
       "first_token_p50_ms": 631.699939330336,
       "first_token_p95_ms": 4857.018249720185
     }
+  },
+  "long_context_call": {
+    "workload": {
+      "model": "gpt-6.1-terra",
+      "prefix_tokens": 0,
+      "fresh_tokens": 300000,
+      "output_tokens": 1000,
+      "steps": 1,
+      "steps_p95": 1,
+      "growth_tokens": 0,
+      "prompt_cache_hit_rate": 0.0,
+      "semantic_cache_hit_rate": 0.0,
+      "retry_rate": 0.0,
+      "rerank": false,
+      "pre_p50_ms": 0.0,
+      "pre_p95_ms": 0.0,
+      "tool_p50_ms": 0.0,
+      "tool_p95_ms": 0.0,
+      "cascade_model": null,
+      "escalation_rate": 0.0
+    },
+    "cost": {
+      "input_usd": 600.0,
+      "output_usd": 7.5,
+      "rerank_usd": 0.0,
+      "total_usd": 607.5,
+      "input_tokens_per_request": 300000.0,
+      "output_tokens_per_request": 1000.0
+    },
+    "latency": {
+      "p50_ms": 9855.494158314314,
+      "p95_ms": 11108.550206442702,
+      "p99_ms": 11713.977292763704,
+      "first_token_p50_ms": 764.5850674052219,
+      "first_token_p95_ms": 2017.641115533609
+    }
+  },
+  "long_context_agent": {
+    "workload": {
+      "model": "gpt-6.1-terra",
+      "prefix_tokens": 200000,
+      "fresh_tokens": 500,
+      "output_tokens": 200,
+      "steps": 8,
+      "steps_p95": 16,
+      "growth_tokens": 12000,
+      "prompt_cache_hit_rate": 0.9,
+      "semantic_cache_hit_rate": 0.0,
+      "retry_rate": 0.02,
+      "rerank": false,
+      "pre_p50_ms": 10,
+      "pre_p95_ms": 30,
+      "tool_p50_ms": 250,
+      "tool_p95_ms": 1200,
+      "cascade_model": null,
+      "escalation_rate": 0.0
+    },
+    "cost": {
+      "input_usd": 552.5033999999999,
+      "output_usd": 9.18,
+      "rerank_usd": 0.0,
+      "total_usd": 561.6833999999999,
+      "input_tokens_per_request": 1940000.0,
+      "output_tokens_per_request": 1600.0
+    },
+    "latency": {
+      "p50_ms": 24833.99024745923,
+      "p95_ms": 49182.93297266224,
+      "p99_ms": 64024.59185736244,
+      "first_token_p50_ms": 23015.808429277415,
+      "first_token_p95_ms": 47364.75115448042
+    }
   }
 }

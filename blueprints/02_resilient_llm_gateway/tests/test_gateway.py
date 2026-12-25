@@ -103,6 +103,14 @@ def test_cached_tokens_are_billed_at_the_cached_price():
     assert cost_usd(config, usage) == pytest.approx(0.1 + 0.09 + 0.5)
 
 
+def test_long_prompts_are_billed_at_the_long_context_price():
+    config = load_config(CONFIG / "openai-with-ollama-fallback.json").providers["openai-smart"]
+    long = Usage(prompt_tokens=300_000, cached_tokens=100_000, completion_tokens=1_000)
+    assert cost_usd(config, long) == pytest.approx(0.2 * 2 + 0.1 * 0.1 + 0.0075)
+    edge = Usage(prompt_tokens=272_000, completion_tokens=1_000)
+    assert cost_usd(config, edge) == pytest.approx(0.272 + 0.005)
+
+
 def test_bad_route_fails_at_startup():
     raw = json.loads((CONFIG / "mock.json").read_text())
     raw["routes"]["smart"] = ["typo"]

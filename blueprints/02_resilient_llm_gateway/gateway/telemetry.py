@@ -52,16 +52,16 @@ class Metrics:
 
 
 def cost_usd(config: ProviderConfig, usage: Usage) -> float:
+    long = config.long_context
+    price = long if long and usage.prompt_tokens > long.above_input_tokens else config
     cached_price = (
-        config.input_per_mtok
-        if config.cached_input_per_mtok is None
-        else config.cached_input_per_mtok
+        price.input_per_mtok if price.cached_input_per_mtok is None else price.cached_input_per_mtok
     )
     fresh = usage.prompt_tokens - usage.cached_tokens
     total = (
-        fresh * config.input_per_mtok
+        fresh * price.input_per_mtok
         + usage.cached_tokens * cached_price
-        + usage.completion_tokens * config.output_per_mtok
+        + usage.completion_tokens * price.output_per_mtok
     )
     return total / 1_000_000
 

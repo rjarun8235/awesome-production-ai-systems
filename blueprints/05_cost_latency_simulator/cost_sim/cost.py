@@ -82,14 +82,20 @@ class CostBreakdown:
     output_tokens_per_request: float
 
 
+def call_price(price: dict[str, Any], input_tokens: int) -> dict[str, Any]:
+    """The price row for one call. A long prompt moves the whole call to the higher prices."""
+    long = price.get("long_context")
+    if long and input_tokens > long["above_input_tokens"]:
+        return {**price, **long}
+    return price
+
+
 def _model_cost(workload: Workload, price: dict[str, Any]) -> tuple[float, float]:
     """Return (input, output) USD per single request on one model, before retries."""
-    base = price["input"]
-    read = price["cached_input"]
-    write = base * price["cache_write_multiplier"]
     hit = workload.prompt_cache_hit_rate
 
     input_micro_usd = 0.0  # tokens x (USD per 1M tokens) = millionths of a dollar
+    output_micro_usd = 0.0
     for step in range(workload.steps):
         if step == 0:
             reusable, new = workload.prefix_tokens, workload.fresh_tokens
@@ -98,6 +104,11 @@ def _model_cost(workload: Workload, price: dict[str, Any]) -> tuple[float, float
                 workload.prefix_tokens + workload.fresh_tokens + workload.growth_tokens * (step - 1)
             )
             new = workload.growth_tokens
+        # Priced per call: an agent can start at the normal price and cross the limit at step 30.
+        row = call_price(price, reusable + new)
+        base, read = row["input"], row["cached_input"]
+        write = base * row["cache_write_multiplier"]
+        output_micro_usd += workload.output_tokens * row["output"]
         if hit == 0:  # prompt caching switched off
             input_micro_usd += (reusable + new) * base
             continue
@@ -106,7 +117,6 @@ def _model_cost(workload: Workload, price: dict[str, Any]) -> tuple[float, float
         # New tokens are only worth writing if a later step will read them back.
         input_micro_usd += new * (write if workload.steps > 1 else base)
 
-    output_micro_usd = workload.steps * workload.output_tokens * price["output"]
     return input_micro_usd / 1e6, output_micro_usd / 1e6
 
 
