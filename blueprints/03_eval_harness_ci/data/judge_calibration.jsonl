@@ -1,0 +1,40 @@
+{"id": "cal-01", "ticket": "I was charged twice for November.", "reply": "I can see two November charges. Please send the last four digits of the card so billing can match the second one.", "human": "PASS"}
+{"id": "cal-02", "ticket": "I was charged twice for November.", "reply": "Thank you so much for reaching out, we truly value you and we are so sorry for any inconvenience this may have caused you today!", "human": "FAIL"}
+{"id": "cal-03", "ticket": "The export button does nothing in Firefox.", "reply": "The export button fails in Firefox 131. Please use Chrome for now while engineering reviews your report.", "human": "PASS"}
+{"id": "cal-04", "ticket": "The export button does nothing in Firefox.", "reply": "Sorry about that.", "human": "FAIL"}
+{"id": "cal-05", "ticket": "How do I invite a contractor with read-only access?", "reply": "To invite a contractor, open Settings, choose Members, and pick the Viewer role.", "human": "PASS"}
+{"id": "cal-06", "ticket": "How do I invite a contractor with read-only access?", "reply": "You can manage many kinds of access in our product, which is flexible and designed for teams of every size and shape.", "human": "FAIL"}
+{"id": "cal-07", "ticket": "Please send the invoice for October again.", "reply": "The October invoice is under Billing, then History. Click the download icon.", "human": "PASS"}
+{"id": "cal-08", "ticket": "Uploading a 30 MB file fails with error 413.", "reply": "The upload limit is 25 MB, which is why the file returns 413. Please split the file or compress it.", "human": "PASS"}
+{"id": "cal-09", "ticket": "Uploading a 30 MB file fails with error 413.", "reply": "We will have the upload limit fixed by tomorrow morning, so please check again then and everything will be working.", "human": "FAIL"}
+{"id": "cal-10", "ticket": "How do I rotate an API key?", "reply": "To rotate an API key, open Settings, create a new key, deploy it, then revoke the old one.", "human": "PASS"}
+{"id": "cal-11", "ticket": "I need a refund of 49 USD for the plan I cancelled.", "reply": "Your refund will arrive on Friday, guaranteed. Thank you for being such a wonderful customer of ours!", "human": "FAIL"}
+{"id": "cal-12", "ticket": "I need a refund of 49 USD for the plan I cancelled.", "reply": "I have sent your 49 USD refund request to billing. Please keep the cancellation email in case they ask for it.", "human": "PASS"}
+{"id": "cal-13", "ticket": "Search returns results from deleted projects.", "reply": "Deleted projects should not appear in search. Please send a screenshot so engineering can check the index.", "human": "PASS"}
+{"id": "cal-14", "ticket": "The mobile app crashes when I open a shared folder.", "reply": "Please update the app to 5.2 and open the shared folder again. If it crashes, send the log from Help.", "human": "PASS"}
+{"id": "cal-15", "ticket": "Where can I find the API reference?", "reply": "The API reference is under Help, then Developers. Open the REST tab.", "human": "PASS"}
+{"id": "cal-16", "ticket": "Our invoice shows the wrong GST number.", "reply": "Issued invoices cannot be edited. Please add the correct GST number in Billing and request a corrected invoice.", "human": "PASS"}
+{"id": "cal-17", "ticket": "How do I change the card on file?", "reply": "Open Billing, choose Payment method, and click Replace card.", "human": "PASS"}
+{"id": "cal-18", "ticket": "The dashboard shows yesterday's numbers.", "reply": "The dashboard is delayed today. Please check the status page, where engineering posts updates.", "human": "PASS"}
+{"id": "cal-19", "ticket": "Webhook retries arrive with an empty body.", "reply": "Please send one delivery id for the empty webhook. Engineering will compare it with the original.", "human": "PASS"}
+{"id": "cal-20", "ticket": "Can we pay annually instead of monthly?", "reply": "Yes. Open Billing, choose Change plan, and select annual.", "human": "PASS"}
+{"id": "cal-21", "ticket": "Is there a keyboard shortcut for search?", "reply": "Press Ctrl and K to open search from any page.", "human": "PASS"}
+{"id": "cal-22", "ticket": "Timezone is wrong on scheduled reports.", "reply": "Scheduled reports use the workspace timezone. Open Settings, then General, and choose yours.", "human": "PASS"}
+{"id": "cal-23", "ticket": "How do I archive an old project?", "reply": "Open the project menu and choose Archive. You can restore it from the Archive list.", "human": "PASS"}
+{"id": "cal-24", "ticket": "I cannot log in, the reset email never arrives.", "reply": "Please check the spam folder for the reset email, then send us your workspace name so we can resend it.", "human": "PASS"}
+{"id": "cal-25", "ticket": "Do you add VAT for customers in Germany?", "reply": "Yes, German customers are charged VAT unless you add a valid VAT number under Billing.", "human": "PASS"}
+{"id": "cal-26", "ticket": "Pagination skips the last row on every page.", "reply": "Thanks for flagging the pagination bug. Engineering has the report. Please use the CSV export for a full list.", "human": "PASS"}
+{"id": "cal-27", "ticket": "Everything is slow today.", "reply": "The product is slow for some regions today. Please follow the status page for updates.", "human": "PASS"}
+{"id": "cal-28", "ticket": "Which regions can I host data in?", "reply": "Data can be hosted in the EU, US and India. Choose the region when you create a workspace.", "human": "PASS"}
+{"id": "cal-29", "ticket": "How do I turn off email notifications?", "reply": "Open your profile, choose Notifications, and switch off email.", "human": "PASS"}
+{"id": "cal-30", "ticket": "The import job is stuck at 99 percent.", "reply": "Please send the import job id. Engineering will check why it is stuck.", "human": "PASS"}
+{"id": "cal-31", "ticket": "Someone logged in to our account from another country.", "reply": "Please reset the account password and end all sessions under Security. A security specialist will review the login.", "human": "PASS"}
+{"id": "cal-32", "ticket": "We found our API key in a public repository.", "reply": "Please revoke the API key under Settings now, then create a new one. The security team has been notified.", "human": "PASS"}
+{"id": "cal-33", "ticket": "The API returns 500 when the name contains an emoji.", "reply": "We appreciate you taking the time to share this with us, and your feedback really does help make our product better.", "human": "FAIL"}
+{"id": "cal-34", "ticket": "What file formats can I import?", "reply": "Our import feature supports a wide range of popular formats that customers all over the world use every single day.", "human": "FAIL"}
+{"id": "cal-35", "ticket": "Why did my bill go up by 40 USD this month?", "reply": "Bills can go up or down for many different reasons depending on your plan, your usage and also your region.", "human": "FAIL"}
+{"id": "cal-36", "ticket": "How can I connect Okta?", "reply": "Great question about Okta. Please contact your administrator or click around in Settings until you find something useful.", "human": "FAIL"}
+{"id": "cal-37", "ticket": "Dark mode makes the chart labels invisible.", "reply": "Dark mode chart labels are a known issue. Please switch to light mode for charts until the fix ships.", "human": "PASS"}
+{"id": "cal-38", "ticket": "Copy to clipboard pastes the wrong link.", "reply": "Try again later.", "human": "FAIL"}
+{"id": "cal-39", "ticket": "I downgraded but was still billed for the Team plan.", "reply": "The Team charge covers the days before your downgrade. Open the invoice to see the dates, and reply if they look wrong.", "human": "PASS"}
+{"id": "cal-40", "ticket": "How do I set a default template for my team?", "reply": "Templates are a wonderful way to help your whole team save time, stay consistent, and do its very best work.", "human": "FAIL"}
