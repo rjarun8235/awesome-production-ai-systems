@@ -90,7 +90,8 @@
   "extras": {
     "rerank_per_1k_searches": {
       "usd": 2.5,
-      "source": "https://broadrouter.com/reranker-api-pricing/cohere/"
+      "source": "https://broadrouter.com/reranker-api-pricing/cohere/",
+      "note": "Per-search price at resellers. Cohere's own API bills 0.02 to 0.05 USD per 1M tokens instead."
     },
     "embedding_per_1m_tokens": {
       "usd": 0.02,
@@ -100,28 +101,30 @@
   "gpus": {
     "H200": {
       "memory_gb": 141,
-      "usd_per_hour": 5.2,
-      "source": "https://gpurentalprices.com/gpu-price-index/2026-12"
+      "usd_per_hour": 4.85,
+      "source": "https://gpurentalprices.com/gpu-price-index/2026-12",
+      "note": "SXM, typical on-demand price across providers."
     },
     "H100": {
       "memory_gb": 80,
-      "usd_per_hour": 3.72,
-      "source": "https://gpurentalprices.com/gpu-price-index/2026-12"
+      "usd_per_hour": 4.4,
+      "source": "https://gpurentalprices.com/gpu-price-index/2026-12",
+      "note": "SXM, typical on-demand price. PCIe cards list at 2.86."
     },
     "A100": {
       "memory_gb": 80,
-      "usd_per_hour": 2.04,
+      "usd_per_hour": 2.07,
       "source": "https://gpurentalprices.com/gpu-price-index/2026-12",
-      "note": "80 GB variant. The index averages listings across A100 configurations."
+      "note": "SXM, typical on-demand price. The index does not separate 40 GB from 80 GB."
     },
     "L40S": {
       "memory_gb": 48,
-      "usd_per_hour": 1.59,
+      "usd_per_hour": 1.49,
       "source": "https://gpurentalprices.com/gpu-price-index/2026-12"
     },
     "L4": {
       "memory_gb": 24,
-      "usd_per_hour": 0.69,
+      "usd_per_hour": 0.79,
       "source": "https://gpurentalprices.com/gpu-price-index/2026-12"
     }
   }

@@ -14,10 +14,11 @@ You do not need permission to fix a number, a typo or a bug. For a new pattern, 
 
 ## Rules that keep the quality up
 
-1. **Every number has a label.** Use one of these three, exactly:
+1. **Every number has a label.** Use one of these four, exactly:
    - *Cited*: link the public source inline, next to the number.
    - *Measured*: link the command in `blueprints/` that reproduces it.
    - *Planning estimate*: say so, and state the assumption that would change it.
+   - *Derived*: arithmetic on numbers already on the page. Show the arithmetic.
 2. **Every failure mode has a concrete fix.** "Improve the prompt" and "add monitoring" are not fixes. Name the check, the threshold and where it runs.
 3. **Say when not to use it.** A pattern with no downsides has not been used in production.
 4. **Blueprint code runs offline.** `pytest` must pass with no API key and no network.
@@ -77,7 +78,7 @@ Explain the two or three decisions the diagram encodes. Show the fallback path.
 
 | Metric | p50 | p95 | Basis |
 |---|---|---|---|
-| End-to-end latency | | | Cited / Measured / Planning estimate |
+| End-to-end latency | | | Cited / Measured / Planning estimate / Derived |
 
 Include cost per 1K requests, the failure budget, and the first bottleneck you hit at scale.
 
