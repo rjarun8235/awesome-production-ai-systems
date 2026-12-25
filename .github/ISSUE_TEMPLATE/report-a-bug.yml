@@ -1,0 +1,41 @@
+name: Report a bug
+description: A blueprint, the explorer site or a check does not work.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: What is broken?
+      options:
+        - 01 Hybrid RAG with reranker
+        - 02 Resilient LLM gateway
+        - 03 Eval harness in CI
+        - 04 Tool agent with guardrails
+        - 05 Cost and latency simulator
+        - Explorer site
+        - Checks or workflows
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we reproduce it?
+      description: The exact commands, or the page and what you clicked.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened, and what did you expect?
+      description: Paste the full error. Remove API keys and customer data first.
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Your setup
+      description: Operating system, and the Python version or browser.
+      placeholder: "Windows 11, Python 3.12, mock mode"
+    validations:
+      required: true

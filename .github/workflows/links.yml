@@ -1,0 +1,51 @@
+name: Dead links
+
+on:
+  schedule:
+    - cron: "47 4 * * 1" # weekly
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.11"
+      - name: Request every external link
+        id: check
+        continue-on-error: true
+        shell: bash # turns on pipefail, so a dead link fails the step
+        run: python .github/scripts/check_external_links.py | tee links.txt
+      - name: Open an issue, or update the open one
+        if: steps.check.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          {
+            echo "The weekly check could not find these pages. Replace each link with a working source, or an archived copy."
+            echo
+            echo '```'
+            grep -A1 '^broken' links.txt || tail -20 links.txt
+            echo '```'
+            echo
+            echo "[Full log]($RUN_URL)"
+          } > issue.md
+          number=$(gh issue list --label broken-link --state open --json number --jq '.[0].number // empty')
+          if [ -n "$number" ]; then
+            gh issue edit "$number" --body-file issue.md
+          else
+            gh issue create --title "Dead links in the guides" --label broken-link --body-file issue.md
+          fi

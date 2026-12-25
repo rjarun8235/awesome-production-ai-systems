@@ -3,6 +3,7 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/rjarun8235/awesome-production-ai-systems/actions/workflows/ci.yml"><img alt="CI status" src="https://github.com/rjarun8235/awesome-production-ai-systems/actions/workflows/ci.yml/badge.svg?branch=main"></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-0F766E"></a>
   <a href="CONTRIBUTING.md"><img alt="PRs welcome" src="https://img.shields.io/badge/PRs-welcome-0F766E"></a>
   <img alt="Python 3.11 or newer" src="https://img.shields.io/badge/python-3.11%2B-0F766E">
@@ -99,6 +100,8 @@ Run it locally with Node 20.19 or newer: `cd site`, `npm ci`, `npm run dev`. The
 **Add a number, a postmortem or a pattern.** Fixing a stale price takes five minutes and needs no permission. The [contributing guide](CONTRIBUTING.md) has the pattern and postmortem templates, and new patterns start with a [short proposal](../../issues/new?template=propose-pattern.yml). The bar is one question: would this help an on-call engineer at 3 AM?
 
 **Been paged by an AI system?** Remove the names, change the numbers and send it as a [postmortem](CONTRIBUTING.md#postmortem-template). Those are the most useful contributions here.
+
+**Have a question, or a design you want challenged?** Start a [discussion](../../discussions). Report anything exploitable through the [private form](SECURITY.md).
 
 <p align="center">
   <a href="https://star-history.com/#rjarun8235/awesome-production-ai-systems&Date">

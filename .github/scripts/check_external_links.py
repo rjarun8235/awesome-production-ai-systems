@@ -15,7 +15,6 @@ from concurrent.futures import ThreadPoolExecutor
 
 from check_docs import HTML_LINK, MD_LINK, ROOT, markdown_files, strip_fences
 
-SELF = "rjarun8235"  # this repo's own URLs do not exist until it is public
 AGENT = "Mozilla/5.0 (compatible; link-check; +https://github.com/rjarun8235)"
 
 
@@ -24,7 +23,7 @@ def collect() -> dict[str, set[str]]:
     for path in markdown_files():
         body = re.sub(r"`[^`]*`", "", strip_fences(path.read_text(encoding="utf-8")))
         for url in MD_LINK.findall(body) + HTML_LINK.findall(body):
-            if url.startswith("http") and SELF not in url:
+            if url.startswith("http"):
                 urls.setdefault(url, set()).add(path.relative_to(ROOT).as_posix())
     return urls
 

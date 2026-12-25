@@ -1,0 +1,42 @@
+name: Correct a number
+description: A price, latency, benchmark or source is wrong or out of date.
+title: "[Number] "
+labels: ["number"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        If you can edit Markdown, a pull request is faster and needs no issue. Prices are in `blueprints/05_cost_latency_simulator/data/pricing.json`.
+  - type: input
+    id: where
+    attributes:
+      label: Where is it?
+      description: Link to the page or the line.
+    validations:
+      required: true
+  - type: input
+    id: current
+    attributes:
+      label: What does it say now?
+    validations:
+      required: true
+  - type: input
+    id: correct
+    attributes:
+      label: What should it say?
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: How do you know?
+      description: A public source and the date you checked it, or a command that reproduces it.
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you submit
+      options:
+        - label: I have disclosed any commercial interest in a product I mention.
+          required: true
