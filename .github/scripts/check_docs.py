@@ -189,12 +189,12 @@ def check_pattern(path: Path, text: str) -> list[str]:
 
 def check_postmortems(text: str) -> list[str]:
     errors = []
-    parts = re.split(r"^### (PM-\d\d): ", text, flags=re.MULTILINE)[1:]
+    parts = re.split(r"^## (PM-\d\d): ", text, flags=re.MULTILINE)[1:]
     ids = parts[::2]
     if len(ids) < 10 or ids != [f"PM-{i:02d}" for i in range(1, len(ids) + 1)]:
         errors.append(f"expected at least 10 postmortems numbered from PM-01, got {ids}")
     for name, body in zip(ids, parts[1::2], strict=True):
-        found = re.findall(r"^\*\*(.+?):\*\*", body, re.MULTILINE)
+        found = re.findall(r"^- \*\*(.+?):\*\*", body, re.MULTILINE)
         if found[: len(POSTMORTEM_FIELDS)] != POSTMORTEM_FIELDS:
             errors.append(f"{name}: fields must be {POSTMORTEM_FIELDS}, got {found}")
     return errors

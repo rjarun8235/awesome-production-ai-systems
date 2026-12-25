@@ -67,12 +67,12 @@ One sentence: the problem this solves and what goes wrong without it.
 ## 2. Reference Architecture
 
 ```mermaid
-flowchart LR
+flowchart TD
     A[Client] --> B[Your component]
     B -.->|fallback| C[Degraded path]
 ```
 
-Explain the two or three decisions the diagram encodes. Show the fallback path.
+Explain the two or three decisions the diagram encodes. Show the fallback path, and where it rejoins the main one. Draw top-down (`flowchart TD`): GitHub shrinks wide diagrams until nobody can read them.
 
 ## 3. Production Numbers & Budget Table
 
@@ -109,15 +109,15 @@ Link the matching folder in `blueprints/`, or say plainly that there is none and
 Add postmortems to [`docs/12-postmortems-and-antipatterns/postmortems.md`](docs/12-postmortems-and-antipatterns/postmortems.md):
 
 ```markdown
-### PM-NN: Title that names the mechanism, not the symptom
+## PM-NN: Title that names the mechanism, not the symptom
 
-**Type:** Composite scenario | Public incident (link)
-**Impact:** who was affected, for how long, what it cost
-**Trigger:** the change or event
-**Root cause:** the design decision that let the trigger become an outage
-**Why it was not caught:** the missing signal
-**Fix:** what stopped it, then what stops the whole class
-**Detection you can add today:** one alert or test, with a threshold
+- **Type:** Composite scenario | Public incident (link)
+- **Impact:** who was affected, for how long, what it cost
+- **Trigger:** the change or event
+- **Root cause:** the design decision that let the trigger become an outage
+- **Why it was not caught:** the missing signal
+- **Fix:** what stopped it, then what stops the whole class
+- **Detection you can add today:** one alert or test, with a threshold
 ```
 
 ## Pull request flow

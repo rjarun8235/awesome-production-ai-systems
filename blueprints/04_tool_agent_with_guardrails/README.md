@@ -29,7 +29,7 @@ python -m pytest
 ## How it works
 
 ```mermaid
-flowchart LR
+flowchart TD
     M[Model proposes one action] --> V{Valid JSON and arguments?}
     V -->|no, twice at most| M
     V -->|yes| P{Policy in code}

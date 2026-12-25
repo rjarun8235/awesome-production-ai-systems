@@ -21,7 +21,7 @@ Hold a spoken conversation that feels natural: answer fast, stop when interrupte
 ## 2. Reference Architecture
 
 ```mermaid
-flowchart LR
+flowchart TD
     MIC[Caller audio] -->|WebRTC or SIP| T[Transport, echo cancellation]
     T --> VAD[Voice activity detection]
     VAD --> STT[Streaming speech to text]
@@ -43,13 +43,15 @@ flowchart LR
     INT -->|flush| BUF
     INT --> HIST[(History keeps only the words that were heard)]
     TTS -.->|provider down| TTS2[Second voice provider]
+    TTS2 --> BUF
     LLM -.->|provider down| SMALL[Small co-located model]
+    SMALL --> SEN
     LLM -.->|two failures| HUM[Transfer to a person with summary]
 ```
 
 **Cascade or speech-to-speech?**
 
-| | Cascade (STT, LLM, TTS) | Speech-to-speech model |
+| Property | Cascade (STT, LLM, TTS) | Speech-to-speech model |
 |---|---|---|
 | Latency | Sum of three stages, reduced by streaming | One model, usually lower |
 | Control | Text at each step: guardrails, logs, tools, any LLM | Harder to inspect or constrain |

@@ -5,6 +5,7 @@ Most teams pick the architecture first and discover the problem later. This page
 ## The 60-second version
 
 ```mermaid
+%%{init: {"flowchart": {"nodeSpacing": 16, "rankSpacing": 36, "wrappingWidth": 130, "padding": 8}}}%%
 flowchart TD
     A[What fails with a good prompt and a strong model?] --> B{Does the model lack facts?}
     B -->|yes| C{Do the facts fit in context and rarely change?}
@@ -42,7 +43,7 @@ Anthropic reports the same shape from production: agents used about 4 times the 
 
 ## Score your problem
 
-Give each row the points shown. The highest column is your starting point, not your destination.
+For every question you answer with yes, add the points in that row. The highest column is your starting point, not your destination. On a tie, take the simpler one, which is further left.
 
 | Question | Prompting | RAG | Fine-tuning | Single agent | Multi-agent |
 |---|---|---|---|---|---|
@@ -50,8 +51,8 @@ Give each row the points shown. The highest column is your starting point, not y
 | Must every answer cite a source? | 0 | +3 | −2 | 0 | 0 |
 | Is the failure about style, format or a narrow label set? | +2 | 0 | +3 | −1 | −2 |
 | Do you have 500+ graded examples? | 0 | 0 | +2 | 0 | 0 |
-| Does the next step depend on the last result? | −2 | −1 | −2 | +3 | +1 |
-| Can the work split into independent, read-only parts? | 0 | 0 | 0 | 0 | +3 |
+| Does the next step depend on the last result? | −2 | −1 | −2 | +3 | +2 |
+| Does the work split into independent, read-only parts that together exceed one context? | 0 | −1 | 0 | 0 | +3 |
 | Is the p95 budget under 3 seconds? | +2 | +1 | +2 | −3 | −4 |
 | Is there no eval set yet? | +2 | 0 | −3 | −1 | −3 |
 
@@ -92,8 +93,8 @@ The percentages are planning thresholds. What matters is that you write yours do
 
 **Internal policy assistant.** Facts are private and change monthly, citations are required, p95 budget is 6 s. RAG scores highest. Skip agents: one lookup answers most questions. Budget about $7 per 1K questions.
 
-**Ticket routing, 2 million per month.** Fixed label set, 1.5 s budget, labels already exist. Start with a prompted small model at $0.13 per 1K, which is about $260 a month. Fine-tuning has to beat a $260 bill, so do it for accuracy, not for cost.
+**Ticket routing, 2 million per month.** Fixed label set, 1.5 s budget, labels already exist. Fine-tuning scores highest, and the bill says wait: a prompted small model costs $0.13 per 1K, about $260 a month. Train only if the prompt misses your accuracy target, because there is little cost left to save.
 
-**Refund assistant.** The next step depends on the order status, and money moves. Single agent with typed tools, idempotency keys and human approval above a limit: [blueprint 04](../blueprints/04_tool_agent_with_guardrails/README.md). Not multi-agent, because there is one shared state.
+**Refund assistant.** The next step depends on the order status, and money moves. A single agent scores highest. Give it typed tools, idempotency keys and human approval above a limit: [blueprint 04](../blueprints/04_tool_agent_with_guardrails/README.md). Not multi-agent, because there is one shared state.
 
-**Market research brief.** Dozens of independent sources, read-only, minutes are acceptable, high value per task. This is where multi-agent earns its cost.
+**Market research brief.** Dozens of independent sources, read-only, and each finding changes what to look for next. Minutes are acceptable and the value per task is high. This is where multi-agent earns its cost.

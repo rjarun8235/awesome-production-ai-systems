@@ -21,7 +21,7 @@ Answer questions from private, changing documents, with citations, and say "I do
 ## 2. Reference Architecture
 
 ```mermaid
-flowchart LR
+flowchart TD
     subgraph Ingest
         S[Sources] --> Q[[Change queue]]
         Q --> C[Parse and chunk by heading]
@@ -32,7 +32,7 @@ flowchart LR
         S -->|delete or supersede| T[Tombstone]
     end
     subgraph Serve
-        U[Question + user groups] --> AC{Semantic cache}
+        U[Question + user groups] --> AC{Semantic cache, keyed by user groups and index version}
         AC -->|hit| OUT[Answer with citations]
         AC -->|miss| F[ACL and freshness pre-filter]
         F --> B[BM25 top 20]
@@ -60,7 +60,7 @@ Four decisions carry most of the weight:
 1. **Two retrievers, because they fail differently.** Keyword search finds `ERR-4013` and misses "money back". Dense search does the opposite. Fusing by rank avoids comparing BM25 scores with cosine scores, and `k = 60` is the constant from the [original RRF paper](https://dl.acm.org/doi/pdf/10.1145/1571941.1572114).
 2. **Permissions filter before ranking, never after.** A post-filter returns too few results to restricted users and leaks through counts and scores.
 3. **Refusing is a feature with a threshold.** The reranker score decides whether to call the model at all, which also saves the cost of answering unanswerable questions.
-4. **Every dependency has a worse but working path.** No reranker means fused order. No embedding service means keyword results only.
+4. **Every dependency has a worse but working path.** No reranker means fused order. That path has no score to threshold, so the prompt rule and the citation check do the refusing. No embedding service means keyword results only.
 
 **Chunking.** Split on document structure, keep 150–400 tokens per chunk, and prepend title and heading to every chunk. "After 14 days the charge is final" is unfindable without the words "refund policy" attached. Anthropic measured the effect of adding context: top-20 retrieval failure fell from 5.7% to 3.7% with contextual embeddings, to 2.9% with contextual BM25 added, and to 1.9% with reranking ([Anthropic](https://www.anthropic.com/engineering/contextual-retrieval)).
 

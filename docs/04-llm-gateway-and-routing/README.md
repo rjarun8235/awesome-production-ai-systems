@@ -21,7 +21,7 @@ Put one service between your applications and every model provider, so that an o
 ## 2. Reference Architecture
 
 ```mermaid
-flowchart LR
+flowchart TD
     C[Clients] --> A[Authenticate tenant]
     A --> RL{Rate limit: requests and tokens}
     RL -->|over| R429[429 with Retry-After]

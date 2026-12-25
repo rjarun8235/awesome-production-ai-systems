@@ -21,7 +21,7 @@ Meet a latency budget and a unit cost at the same time, by pulling the levers in
 ## 2. Reference Architecture
 
 ```mermaid
-flowchart LR
+flowchart TD
     R[Request with deadline] --> CL{Interactive?}
     CL -->|no| BQ[[Batch queue: 50% discount]]
     BQ --> BAPI[Batch API]

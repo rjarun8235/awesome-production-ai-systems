@@ -21,7 +21,7 @@ See why one answer was wrong, who paid for it, and whether quality moved this we
 ## 2. Reference Architecture
 
 ```mermaid
-flowchart LR
+flowchart TD
     subgraph Request path
         APP[App] --> GW[Gateway] --> LLM[Model]
         APP --> RET[Retrieval]
