@@ -4,6 +4,7 @@ import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "nod
 import { dirname, join, posix, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { Marked } from "marked";
+import { toMs } from "../src/lib/flow.js";
 
 const SITE = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const ROOT = resolve(SITE, "..");
@@ -119,7 +120,28 @@ const listAfter = (md, label) => {
     .map((l) => l.slice(2));
 };
 
-function parseGuide(slug, indexRow) {
+/** Rows of the "p50 | p95" tables, so the site can draw them and the models can count with them. */
+function parseNumbers(md, inline) {
+  let on = false;
+  const rows = [];
+  for (const line of md.split("\n")) {
+    if (!line.startsWith("|")) { on = false; continue; }
+    const cells = tableRows(line)[0];
+    if (!cells) continue;
+    if (cells[1] === "p50" && cells[2] === "p95") { on = true; continue; }
+    if (on) rows.push({ metric: plain(cells[0]), p50: plain(cells[1]), p95: plain(cells[2]), p50ms: toMs(cells[1]), p95ms: toMs(cells[2]), basis: inline(cells[3]) });
+  }
+  return rows;
+}
+
+/** Guide 12 lists which postmortem belongs to which guide. */
+const postmortemsByGuide = () => {
+  const map = {};
+  for (const [, id, guide] of read("docs/12-postmortems-and-antipatterns/README.md").matchAll(/^\| \[(PM-\d\d)\].*\| \[(\d\d)\]\(/gm)) (map[guide] ??= []).push(id);
+  return map;
+};
+
+function parseGuide(slug, indexRow, related, postmortems) {
   const dir = `docs/${slug}`;
   const route = `/patterns/${slug}`;
   const source = read(`${dir}/README.md`);
@@ -142,21 +164,38 @@ function parseGuide(slug, indexRow) {
   });
   const remember = must(by(1).match(/\*\*The one thing to remember:\*\* (.+)/)?.[1], `${slug} remember`);
 
+  // The p50/p95 tables are drawn as bars, so take them out of the section text.
+  const budget = by(3).split("\n").reduce((acc, line) => {
+    const isHead = /^\|[^|]+\| p50 \| p95 \|/.test(line);
+    if (isHead) acc.skip = true;
+    else if (!line.startsWith("|")) acc.skip = false;
+    if (!acc.skip) acc.lines.push(line);
+    return acc;
+  }, { lines: [], skip: false }).lines.join("\n");
+  // Section 4 becomes an accordion. Keep any text around its table.
+  const aroundFailures = by(4).split("\n").filter((l) => !l.startsWith("|")).join("\n").trim();
+  const words = source.replace(/^```[\s\S]*?^```$/gm, "").split(/\s+/).length;
+
   const guide = {
     slug,
     number,
     title,
     summary: inline(summary),
     remember: inline(remember),
+    minutes: Math.max(1, Math.round(words / 230)),
+    numbers: parseNumbers(by(3), inline),
+    failures: failures.map((f) => ({ id: slugify(plain(f.mode)), mode: plain(f.mode), symptom: inline(f.symptom), cause: inline(f.cause), fix: inline(f.fix) })),
+    postmortems: related.map((id) => { const { title, anchor, impact } = must(postmortems.find((p) => p.id === id), id); return { id, title, anchor, impact }; }),
     useWhen: listAfter(by(1), "Use it when").map(inline),
     avoidWhen: listAfter(by(1), "Do not use it when").map(inline),
     sections: sections.map((s) => ({
       id: slugify(plain(s.title)),
       title: s.title.replace(/^\d\. /, "").replace(" (30-Second Summary)", ""),
-      kind: s.title.startsWith("1.") ? "summary" : s.title.startsWith("5.") ? "checklist" : s.title.startsWith("6.") ? "traps" : "prose",
-      blocks: /^[156]\./.test(s.title) ? [] : render(s.body, dir, route),
+      kind: s.title.startsWith("1.") ? "summary" : s.title.startsWith("3.") ? "numbers" : s.title.startsWith("4.") ? "failures" : s.title.startsWith("5.") ? "checklist" : s.title.startsWith("6.") ? "traps" : "prose",
+      blocks: /^[156]\./.test(s.title) ? [] : render(s.title.startsWith("3.") ? budget : s.title.startsWith("4.") ? aroundFailures : s.body, dir, route),
     })),
     checklist: checklist.map(inline),
+    checklistText: checklist.map(plain),
     traps,
     source: `${REPO}/blob/main/${dir}/README.md`,
   };
@@ -172,7 +211,8 @@ function parseGuide(slug, indexRow) {
     lever: plain(indexRow[2]),
     remember: plain(remember),
     summary: plain(summary),
-    failures: failures.map((f) => ({ mode: plain(f.mode), symptom: plain(f.symptom), text: plain(`${f.cause} ${f.fix}`) })),
+    minutes: guide.minutes,
+    failures: failures.map((f) => ({ id: slugify(plain(f.mode)), mode: plain(f.mode), symptom: plain(f.symptom), text: plain(`${f.cause} ${f.fix}`) })),
     text: plain(sections.map((s) => s.body.replace(/^```[\s\S]*?^```$/gm, "")).join(" ")).replace(/[|#\n-]+/g, " ").toLowerCase(),
   };
   return { guide, card, traps: traps.length, failures: failures.length };
@@ -210,7 +250,9 @@ export function buildContent() {
       .map((r) => [r[0].slice(1, 3), r]),
   );
   const slugs = readdirSync(join(ROOT, "docs"), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name).sort();
-  const guides = slugs.map((slug) => parseGuide(slug, must(index[slug.slice(0, 2)], `README index row for ${slug}`)));
+  const postmortems = parsePostmortems();
+  const related = postmortemsByGuide();
+  const guides = slugs.map((slug) => parseGuide(slug, must(index[slug.slice(0, 2)], `README index row for ${slug}`), related[slug.slice(0, 2)] ?? [], postmortems));
   const page = (path, route) => {
     const md = read(path);
     return {
@@ -220,7 +262,7 @@ export function buildContent() {
     };
   };
   return {
-    index: { repo: REPO, layers: LAYERS, patterns: guides.map((g) => g.card), postmortems: parsePostmortems() },
+    index: { repo: REPO, layers: LAYERS, patterns: guides.map((g) => g.card), postmortems },
     decision: parseDecisionMatrix(),
     guides: guides.map((g) => g.guide),
     pages: {
